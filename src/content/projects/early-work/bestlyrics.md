@@ -13,6 +13,8 @@ window, and kept them in a local cache so the second time was instant. It began 
 improved take on an existing plugin, pureLYRICS, and its last release, 2.8, shipped at the
 end of 2006.
 
+![BestLyrics in Winamp, from my old website: the playlist on the left and the lyrics of The Cure's "Boys Don't Cry" in the browser window on the right.](/img/projects/early-work/bestlyrics-winamp.png)
+
 The part I am proudest of arrived in version 2.6: instead of hard-coding each lyrics site,
 BestLyrics learned them from small scripts in its own language, interpreted by a parser I
 built with flex++ and bison++. A script said how to query a site, how to pick the lyrics out of

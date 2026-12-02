@@ -20,7 +20,7 @@ Then an old Mac backup turned up a folder named `School`. Inside, next to a phil
 
 ## What it was
 
-**Emu6802** emulates the Motorola 6802, an 8-bit microprocessor from 1977 (a member of the 6800 family, which dates to 1974) clocked at 1 MHz. I wrote it in 1999 with the [Watcom C/C++](https://en.wikipedia.org/wiki/Watcom_C/C%2B%2B) 11.0 compiler and the [PMODE/W](https://en.wikipedia.org/wiki/PMODE) DOS extender, so a plain DOS program could run in 32-bit protected mode and hold the chip's whole **64K** address space as one flat array.
+**Emu6802** emulates the Motorola 6802, an 8-bit microprocessor from 1977 (a member of the 6800 family, which dates to 1974) clocked at 1 MHz. I wrote it in 1999 with the [Watcom C/C++](https://en.wikipedia.org/wiki/Watcom_C/C%2B%2B) 11.0 compiler and the [PMODE/W](https://en.wikipedia.org/wiki/PMODE) DOS extender, so a plain DOS program could run in 32-bit protected mode and hold the chip's whole **64K** address space as one flat array. Watcom was a choice with a story: once I realized it was what id had built *Doom* with, after paying for the 640K ceiling in [Fantástico Laberinto](/projects/early-work/flab/) and most of my school projects, I wanted it for everything.
 
 ![Emu6802 running: registers and bus state on the left, a memory dump at the top, the disassembled program in the middle with the current instruction highlighted, and the function keys along the bottom, all in Spanish.](/img/projects/early-work/emu6802.png)
 
@@ -30,7 +30,7 @@ From 1999 the Instituto Tecnológico de Morelia used it in every Computer Archit
 
 ## A decoder shaped like a tree
 
-My reconstruction showed the textbook design: one big `switch` on the opcode. The student did not write a switch. He wrote a tree of ranges, splitting the 256 opcodes in half and in half again until a chain of `if`s picked out the instruction:
+My reconstruction showed the textbook design: one big `switch` on the opcode. The real one has no switch. I wrote a tree of ranges, splitting the 256 opcodes in half and in half again until a chain of `if`s picked out the instruction:
 
 ```cpp
 // PROCESA.CPP, the real decoder: ranges first, then one opcode at a time.
@@ -49,7 +49,7 @@ It is a binary search written by hand, and it found all **197** of the 6800's va
 
 The part I had forgotten completely, and the part I like most, is how it handled the condition codes. Every arithmetic instruction on the 6802 touches some subset of six flags (half-carry, interrupt mask, negative, zero, overflow, carry), each by its own rule. Writing those rules inside every one of 197 cases is how emulators get buggy.
 
-So the student did not compute flags in the instructions at all. Each instruction only *described* what should happen to them, by OR-ing bits into a word I had named, for reasons lost to history, `AfterDark`:
+So I did not compute flags in the instructions at all. Each instruction only *described* what should happen to them, by OR-ing bits into a word I had named, for reasons lost to history, `AfterDark`:
 
 ```cpp
 // ADDA immediate: do the add, then describe the flags for later.
@@ -59,7 +59,7 @@ A+=operando;                AfterDark|=HCa|NCa|ZCa|VCa|CCa;  //ADD A
 
 The low bits of `AfterDark` say *what* to do to each flag: set it, clear it, or compute it. The top four bits say *where* to look when computing: accumulator A, accumulator B, the memory operand, the indexed memory operand, or a scratch value. `HCa|NCa|ZCa` reads as "compute H, N and Z from A". After the instruction body runs, one block at the bottom of the function settles every flag in a single pass.
 
-It is a small instruction-set compiler hiding inside an emulator: 197 instructions reduced to a vocabulary of a few dozen flag verbs, and one place where each verb is defined. That is the design I would still choose, and I am a little annoyed the student got there first.
+It is a small instruction-set compiler hiding inside an emulator: 197 instructions reduced to a vocabulary of a few dozen flag verbs, and one place where each verb is defined. It is the design I would still choose today.
 
 ## A real PIA on a real port
 
@@ -102,7 +102,7 @@ The harness ran eleven cases. The two plain ones (a small add, a load) came out 
 
 None of these broke a classroom exercise that I know of. Students mostly loaded, stored, added and branched, and the values those produced were right; what went wrong was mostly in the flags, in the corners:
 
-- **Half-carry was the wrong bit.** H is supposed to record a carry out of bit 3, which is what decimal arithmetic needs. The student read bit 4 of the result instead, which agrees with the real flag only by coincidence.
+- **Half-carry was the wrong bit.** H is supposed to record a carry out of bit 3, which is what decimal arithmetic needs. I read bit 4 of the result instead, which agrees with the real flag only by coincidence.
 - **Overflow only counted one way.** It was computed only when both operands were negative, so a positive plus a positive that wrapped negative (`$7F + 1`) never set V. And `NEGA` set V for any negative result instead of only for `$80`.
 - **`DAA` ignored the flags it exists for.** Decimal adjust has to look at the half-carry and carry; this one only looked at the digits, so 9 + 8 stayed `$11` instead of becoming `$17`.
 - **A line landed in the wrong case.** The compare that belongs to `CBA` sits inside `BVS`. So `CBA` compares nothing, and every `BVS`, taken or not, quietly runs a compare and changes the flags.
@@ -112,7 +112,7 @@ None of these broke a classroom exercise that I know of. Students mostly loaded,
 
 You can [read the harness](snippet:emu6802-harness.cpp) and run it yourself; it needs nothing but a C++ compiler and the original source. The source now lives at [Kronuz/Emu6802](https://github.com/Kronuz/Emu6802), where the harness grew to 25 cases and each bug above got its own pull request. All 25 now match the real chip. The 2002 executable still has the bugs, until I rebuild it with Open Watcom.
 
-It is an odd feeling to code-review a twenty-year-old. The decoder is naive, the flags are clever, and the bugs sit exactly where the clever part met an edge case the student never tested. I recognize him.
+It is an odd feeling to code-review myself from 1999. The decoder is naive, the flags are clever, and the bugs sit exactly where the clever part met an edge case I never tested.
 
 ## The archive that saved it
 

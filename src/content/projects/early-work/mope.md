@@ -14,9 +14,11 @@ task's, which is the whole trick of a context switch in 625 lines. Tasks move be
 states (delayed, running, suspended, blocked, ready and dead), and synchronize through
 semaphores or through mailboxes of up to 1,024 messages.
 
+![The semaphore build running in DOSBox: five philosophers around the table, four thinking under floating equations and Zs, one in red reaching for the noodles.](/img/projects/early-work/mope-running.png)
+
 ![The dining table, rendered in 3D Studio Max: five bowls on a marble table over a wooden floor, under a legend reading pensando, hambriento, comiendo (thinking, hungry, eating).](/img/projects/early-work/mope-table.png)
 
-To prove it works, it seats the **Dining Philosophers** at that table: five philosophers, five
+To prove it works, it seats the **Dining Philosophers** at this table: five philosophers, five
 chopsticks, and the classic risk that everyone grabs one and starves. I rendered them in
 3D Studio Max in three poses, colored by state: white while thinking, yellow when hungry,
 red while eating. It ships twice, once solved with semaphores and once with messages, both
