@@ -1,8 +1,8 @@
 ---
 title: "How to Emulate a 6802"
-subtitle: "A CPU emulator I wrote as a student, reconstructed from memory."
-description: "A reconstruction of Emu6802, a Motorola 6802 microprocessor emulator I wrote in C with Watcom and a DOS extender: a full 64K address space, memory-mapped ports redirected to LPT1, a built-in assembler, and single-step tracing. It became courseware at ITM for over a thousand students. The source is lost; this is the design, honestly reconstructed."
-excerpt: "As a student I wrote an emulator for the Motorola 6802 in C, with a built-in assembler and single-step tracing. The school adopted it to teach computer architecture to more than a thousand students. The source code did not survive, so this is how it worked, reconstructed."
+subtitle: "A CPU emulator I wrote as a student, and the source I thought was lost."
+description: "Emu6802, the Motorola 6802 emulator I wrote in C++ with Watcom and PMODE/W, taught computer architecture at ITM to more than a thousand students. I believed its source was gone. It turned up on an old backup, so this is the real code: a range-tree decoder, flags settled after dark, a real 6821 PIA wired to LPT1, and the bugs a test harness found 27 years later."
+excerpt: "As a student I wrote an emulator for the Motorola 6802, and the school adopted it to teach computer architecture to more than a thousand students. I wrote here that its source was lost. It was not. This is the real code, and the bugs I can finally see in it."
 date: 2026-07-01
 series: "Opening Boxes"
 seriesOrder: 2
@@ -12,80 +12,114 @@ tags:
   - assembly
 ---
 
-*An early box from [The Boy Who Opened Boxes](/blog/the-boy-who-kept-opening-the-box/), and a sad one: the source code did not survive. I am reconstructing the design from what I remember and from the documentation that did make it.*
+*An early box from [The Boy Who Opened Boxes](/blog/the-boy-who-kept-opening-the-box/), and one with a happy correction: the first version of this post said the source code did not survive. It did.*
 
-One honest caveat before anything else. The source for this project is **gone**. Emu6802 shipped as a binary and a source archive, and only the binary and the documentation were ever archived anywhere I can reach. So unlike most of this series, I cannot show you the real code. What I can do is show you how the thing worked, because the documentation that survived is specific, and because emulating an 8-bit CPU is a well-understood shape that I remember building.
+When I first wrote this post, I wrote it from memory. The binary and the documentation had survived, the source archive had not, or so I thought, and I closed with a small lament about wanting to read my own decode table again and find the corners I got wrong.
+
+Then an old Mac backup turned up a folder named `School`. Inside, next to a philosophers' dinner table and a game about a labyrinth, sat `Emu6802`: **4,838 lines** of C++, the 2002 release, the build scripts, even the `emu6802_src.zip` I had once posted on my first website. So here is the real thing, corners included.
 
 ## What it was
 
-**Emu6802** was an emulator for the Motorola 6802, an 8-bit microprocessor introduced in 1977 (a member of Motorola's 6800 family, which dates to 1974) and clocked at 1 MHz. I wrote it as a student in C, compiled with the Watcom C/C++ v11.0 compiler and the **PMODE/W** DOS extender so the host program could run in 32-bit protected mode under plain DOS. It gave the emulated chip a full **64K of RAM**, **two ports redirected to the PC's LPT1** parallel port, and a small text display, and it shipped with a **built-in assembler**, **single-step code tracing**, memory editing, and saving and loading memory images.
+**Emu6802** emulates the Motorola 6802, an 8-bit microprocessor from 1977 (a member of the 6800 family, which dates to 1974) clocked at 1 MHz. I wrote it in 1999 with the [Watcom C/C++](https://en.wikipedia.org/wiki/Watcom_C/C%2B%2B) 11.0 compiler and the [PMODE/W](https://en.wikipedia.org/wiki/PMODE) DOS extender, so a plain DOS program could run in 32-bit protected mode and hold the chip's whole **64K** address space as one flat array.
 
-It outlived me at the school. From 1999 it was adopted as a teaching tool at the Instituto Tecnológico de Morelia, and over the following seven semesters more than **a thousand students** across two degree programs used it in their Computer Architecture and Digital Systems courses. For years it taught people how a processor actually works, and most of them had no idea a classmate had written it.
+![Emu6802 running: registers and bus state on the left, a memory dump at the top, the disassembled program in the middle with the current instruction highlighted, and the function keys along the bottom, all in Spanish.](/img/projects/early-work/emu6802.png)
 
-## What is inside a 6802
+It speaks Spanish throughout: *Ayuda* (help), *Ejecuta* (run), *Animar* (animate), *Guardar* (save). It ships a built-in assembler and disassembler, single-step tracing, an "animate" mode that runs while you watch every register change, ten breakpoints, memory editing, and saving and loading whole memory images. Its `FILE_ID.DIZ`, the little blurb BBSes showed next to a download, promised it was *"Totalmente en español y GRATIS"* (entirely in Spanish, and FREE).
 
-The 6802 is small enough to hold in your head, which is exactly why it makes a good teaching machine. Its entire visible state is a handful of registers:
+From 1999 the Instituto Tecnológico de Morelia used it in every Computer Architecture I and Digital Systems II course. Over seven semesters, more than **a thousand students** in two degree programs learned how a processor thinks on it, and most of them had no idea a classmate wrote it.
 
-- two 8-bit accumulators, **A** and **B**, where arithmetic happens;
-- a 16-bit index register **X**;
-- a 16-bit **stack pointer** SP and a 16-bit **program counter** PC;
-- an 8-bit **condition code register** CCR holding the flags (half-carry, interrupt mask, negative, zero, overflow, carry).
+## A decoder shaped like a tree
 
-There is no separate I/O space. The 6802 talks to the outside world through **memory-mapped I/O**: certain addresses are not RAM, they are devices, and reading or writing those addresses is how you reach a peripheral. That single design choice is the whole reason the emulator could redirect the chip's ports to the PC's LPT1, which I will come back to.
+My reconstruction showed the textbook design: one big `switch` on the opcode. The student did not write a switch. He wrote a tree of ranges, splitting the 256 opcodes in half and in half again until a chain of `if`s picked out the instruction:
 
-## The core: fetch, decode, execute
-
-An emulator for a CPU this size is, at its heart, one loop. You keep the machine's state in plain variables, you read the byte at the program counter, you switch on it, and you do whatever that opcode says. Then you do it again. The shape, reconstructed:
-
-```c
-/* The shape of the core, reconstructed from memory, not the original source. */
-uint8_t  mem[65536];          /* the 6802's full 64K address space */
-uint8_t  A, B, CCR;           /* accumulators and condition codes */
-uint16_t X, SP, PC;           /* index, stack pointer, program counter */
-
-void step(void) {
-    uint8_t op = mem[PC++];                 /* fetch */
-    switch (op) {                           /* decode */
-        case 0x86: A = mem[PC++]; set_nz(A); break;        /* LDAA #imm */
-        case 0x8B: A = add(A, mem[PC++]);    break;        /* ADDA #imm */
-        case 0x20: PC += (int8_t)mem[PC] + 1; break;       /* BRA  rel  */
-        /* ... one case per opcode, 197 of them ... */
-    }
-}
+```cpp
+// PROCESA.CPP, the real decoder: ranges first, then one opcode at a time.
+if(op<=0x3f) {
+	if(op<=0x1f) {
+		...
+	} else if(op<=0x2f) {
+		if(op==0x20) { Micro.PC+=(signed char)(operando&0xff);                 //BRA
+		} else if(op==0x27) { if(Z==1) Micro.PC+=(signed char)(operando&0xff);    //BEQ
+		...
 ```
 
-Those opcodes are real: `0x86` is load accumulator A immediate, `0x8B` is add to A immediate, `0x20` is the unconditional branch. The whole instruction set is about seventy-odd instructions across a handful of addressing modes (immediate, direct, extended, indexed, inherent, and the PC-relative form the branches use). Decoding it is mechanical once you have the table; the education is in writing every case yourself and watching the flags come out right.
+It is a binary search written by hand, and it found all **197** of the 6800's valid opcodes. Today I would trust the compiler to turn a dense `switch` into a jump table, which costs one indexed jump instead of half a dozen comparisons. In 1999 I did not know compilers did that, so I did the compiler's job myself.
 
-```d2 alt="The emulator core loop: the program counter feeds a fetch from 64K RAM, a decode that switches on the opcode, and an execute step that updates the registers and memory-mapped devices, then advances or branches"
-direction: down
-pc: "Program counter (PC)"
-fetch: "Fetch opcode from 64K RAM" {style.bold: true}
-decode: "Decode: a big switch on the opcode"
-exec: "Execute: update A, B, X, SP, CCR;\nread/write RAM, ports (LPT1), display" {style.bold: true}
-pc -> fetch -> decode -> exec
-exec -> pc: "advance or branch"
+## Flags, after dark
+
+The part I had forgotten completely, and the part I like most, is how it handled the condition codes. Every arithmetic instruction on the 6802 touches some subset of six flags (half-carry, interrupt mask, negative, zero, overflow, carry), each by its own rule. Writing those rules inside every one of 197 cases is how emulators get buggy.
+
+So the student did not compute flags in the instructions at all. Each instruction only *described* what should happen to them, by OR-ing bits into a word I had named, for reasons lost to history, `AfterDark`:
+
+```cpp
+// ADDA immediate: do the add, then describe the flags for later.
+} else if(op==0x8b) { if((A&0x80)&&(operando&0x80)) VCF=TRUE;
+A+=operando;                AfterDark|=HCa|NCa|ZCa|VCa|CCa;  //ADD A
 ```
 
-## Where it got fun: real I/O
+The low bits of `AfterDark` say *what* to do to each flag: set it, clear it, or compute it. The top four bits say *where* to look when computing: accumulator A, accumulator B, the memory operand, the indexed memory operand, or a scratch value. `HCa|NCa|ZCa` reads as "compute H, N and Z from A". After the instruction body runs, one block at the bottom of the function settles every flag in a single pass.
 
-The part students remembered was that the emulated chip could touch real hardware. Because the 6802 uses memory-mapped I/O, the emulator did not need a separate I/O subsystem at all. It only had to notice when a write landed on a port address and forward it:
+It is a small instruction-set compiler hiding inside an emulator: 197 instructions reduced to a vocabulary of a few dozen flag verbs, and one place where each verb is defined. That is the design I would still choose, and I am a little annoyed the student got there first.
 
-```c
-/* Reconstructed: a write to a port address goes to the PC's LPT1 instead of RAM. */
-void store(uint16_t addr, uint8_t val) {
-    if (addr == PORT_A || addr == PORT_B)
-        outportb(LPT1_BASE, val);   /* the 6802's port becomes the PC's parallel port */
-    else
-        mem[addr] = val;
-}
+## A real PIA on a real port
+
+My reconstruction redirected two port addresses straight to the parallel port. The real one did better: it emulated a [Motorola 6821 PIA](https://en.wikipedia.org/wiki/Peripheral_Interface_Adapter), the chip a 6802 board actually uses for I/O, mapped at `4000h` through `4003h`. Bit 2 of each control register decides whether the data address reads the data-direction register or the data itself, exactly as on the real chip. Port A goes to the PC's LPT1 data lines at `378h`, port B to its control lines at `37Ah`, both configurable in `MC6802.INI`.
+
+Before every instruction, the emulator merges the two worlds, bit by bit, according to the direction register:
+
+```cpp
+// Bits set in DDRA drive the real port; the rest are read back from it.
+c=readByteA();
+c&=~DDRA;     // quien entra (who comes in)
+DRA&=DDRA;    // quien sale (who goes out)
+DRA|=c;       // mezcla (mix them)
+sendByteA(DRA&DDRA);
 ```
 
-So a program written for the emulated 6802, assembled with the built-in assembler, single-stepped one instruction at a time so you could watch each register change, could light up something physically wired to the parallel port of a real PC. That is the moment computer architecture stops being a diagram on a slide and becomes a machine you are driving by hand.
+That is what let a student's program, typed into the built-in assembler and single-stepped one instruction at a time, drive whatever was wired to the parallel port of a real PC.
 
-## What I would tell the student who wrote it
+## The rest of the box
 
-I am sad the source is gone. I would have loved to read my own decode table again, find the corners I got wrong, see how a student structured seventy-odd instructions before he knew the words for any of it. But the loss is also a small, useful lesson that runs through this whole series: ship the source, archive it somewhere that outlives the floppy, and the binary is never the artifact you actually care about. The emulator did its job anyway. It taught a thousand people how a processor thinks, which is more than most code I have written since can claim.
+A few more things I had forgotten. The emulator could pace itself to the real chip with **busy-wait loops** scaled by each instruction's cycle count, calibrated by a `VELOCIDAD` (speed) setting. It reprogrammed the VGA text-mode font through BIOS `INT 10h` (by way of a DPMI call, since it lived in protected mode), which is why the screenshot has glyphs no DOS font ever had, and it shipped fifteen of those fonts. And the build script squeezed the result with [UPX](https://upx.github.io), down to a 65,697-byte executable.
+
+## The corners I got wrong
+
+I had wanted to find my mistakes, so I went looking for them properly. I took `PROCESA.CPP`, untouched, compiled it on a modern Mac with three tiny shims for the DOS headers and Watcom's unsigned `char`, and ran it against results computed by hand from Motorola's programming manual.
+
+The harness ran eleven cases. The two plain ones (a small add, a load) came out right; the other nine did not. In the table, the flags are H (half-carry), N, Z, V (overflow) and C, with a dash for a clear flag.
+
+| Instruction | Emu6802 | Real 6800 |
+|---|---|---|
+| `ADDA #$01` with A = `$FF` | `---Z-C` | `H--Z-C` |
+| `ADDA #$01` with A = `$7F` | `--N---` | `H-N-V-` |
+| `ADDA #$00` with A = `$10` | `H-----` | `------` |
+| `ADDA #$08`, `DAA` with A = `$09` | A = `$11` | A = `$17` |
+| `NEGA` with A = `$01` | `--N-VC` | `--N--C` |
+| `CBA` with A = B = `$01` | `------` | `---Z--` |
+| `BVS`, not taken, A = B = `$01` | `---Z--` | `------` |
+| `WAI` | pushes 8 bytes | pushes 7 bytes |
+| `ASL $0200` with M = `$80` | `---Z--` | `---ZVC` |
+
+None of these broke a classroom exercise that I know of. Students mostly loaded, stored, added and branched, and the values those produced were right; what went wrong was mostly in the flags, in the corners:
+
+- **Half-carry was the wrong bit.** H is supposed to record a carry out of bit 3, which is what decimal arithmetic needs. The student read bit 4 of the result instead, which agrees with the real flag only by coincidence.
+- **Overflow only counted one way.** It was computed only when both operands were negative, so a positive plus a positive that wrapped negative (`$7F + 1`) never set V. And `NEGA` set V for any negative result instead of only for `$80`.
+- **`DAA` ignored the flags it exists for.** Decimal adjust has to look at the half-carry and carry; this one only looked at the digits, so 9 + 8 stayed `$11` instead of becoming `$17`.
+- **A line landed in the wrong case.** The compare that belongs to `CBA` sits inside `BVS`. So `CBA` compares nothing, and every `BVS`, taken or not, quietly runs a compare and changes the flags.
+- **`WAI` pushes one byte too many**, the program counter's low byte twice, so an `RTI` after an interrupt returns to the wrong place.
+- **Memory shifts lost their carry.** The carry test checks bit 8 of the operand, but a memory operand is a byte, so bit 8 is always zero.
+- **One bug the harness could not see** sits in the pacing code: `if((op&0xf==7)&&op>=0x90)`. In C, `==` binds tighter than `&`, so that reads `op & 0`, and the line never fires.
+
+You can [read the harness](snippet:emu6802-harness.cpp) and run it yourself; it needs nothing but a C++ compiler and the original source. The source now lives at [Kronuz/Emu6802](https://github.com/Kronuz/Emu6802), where the harness grew to 25 cases and each bug above got its own pull request. All 25 now match the real chip. The 2002 executable still has the bugs, until I rebuild it with Open Watcom.
+
+It is an odd feeling to code-review a twenty-year-old. The decoder is naive, the flags are clever, and the bugs sit exactly where the clever part met an edge case the student never tested. I recognize him.
+
+## The archive that saved it
+
+The old version of this post ended with a lesson about shipping the source and archiving it somewhere that outlives the floppy. The source survived anyway, and not because of any discipline of mine. It survived because in December 2002 I zipped it up to post on a personal website, and that website's files were copied, untouched, from one machine to the next for twenty years.
+
+So the lesson is smaller and kinder than I thought. Publish the thing. A copy you gave away has more ways to survive than the one you kept.
 
 ---
 
-*Documented details (chip specs, toolchain, classroom use) are from the surviving Emu6802 project page; the source archive (`emu6802_src.zip`) was never preserved, so the code here is a faithful reconstruction of the design, not the original.*
+*The code excerpts are from the original `PROCESA.CPP` (1999 to 2002). The harness compiles that file unmodified, with three one-line shims for the DOS headers. The emulator and its source are on the [Emu6802 project page](/projects/early-work/emu6802/).*
