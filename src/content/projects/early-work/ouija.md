@@ -2,7 +2,7 @@
 title: Electronic Ouija Board
 label: Ouija
 tagline: An "expert system" that reads your mind, with a little help
-description: A DOS ouija board my cousin Victor and I wrote in 1991, in C, with a secret hidden-typing trick that let the person at the keyboard write the spirits' answers.
+description: A DOS ouija board my cousin Victor Bravo and I wrote in 1991, in C, with a secret hidden-typing trick that let the person at the keyboard write the spirits' answers.
 tech: [C, DOS, Borland C++]
 status: completed
 seriesOrder: 1

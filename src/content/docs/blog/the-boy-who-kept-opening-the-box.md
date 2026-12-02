@@ -22,7 +22,7 @@ This is the story of the boxes.
 
 It starts, as these things often do, with a machine that was not mine.
 
-My cousin **Victor** had a **Commodore 64**, and in the chaotic glow of late-1980s Mexico City, that beige wedge of plastic was the most interesting object I had ever been near. I was a kid. I would hunch over it, fingers awkward on the stiff keys, trying to convince a blinking cursor to do my bidding. The cursor did not care about me. That, somehow, made me care more.
+My cousin **Victor Bravo** had a **Commodore 64**, and in the chaotic glow of late-1980s Mexico City, that beige wedge of plastic was the most interesting object I had ever been near. I was a kid. I would hunch over it, fingers awkward on the stiff keys, trying to convince a blinking cursor to do my bidding. The cursor did not care about me. That, somehow, made me care more.
 
 Victor taught me C. Not all of it, nobody learns all of C, but enough to be dangerous, and together we built the first thing I was ever genuinely proud of: a **"digital ouija."** It was a small program, a little parlor trick written in C, that made answers appear on the screen as if from nowhere. We would sit our friends down in front of it and watch their faces do the thing faces do when reality wobbles. They were unsettled. We were delighted. I had made a machine do something that felt, for a moment, like magic, and I have been chasing that exact feeling ever since.
 
