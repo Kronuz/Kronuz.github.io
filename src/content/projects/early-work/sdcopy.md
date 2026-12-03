@@ -39,6 +39,11 @@ allocate twice the size and use the half that doesn't straddle.
 My drive-type constants don't match the BIOS's numbering either, so a 5¼-inch 1.2 MB drive is
 shown as a 3½-inch 720K one, and refused for 1.2 MB disks.
 
+None of this was obscure in 2000. The 64K DMA boundary was the best-known trap in floppy
+programming, documented everywhere floppies were, and I knew it well enough to put its message
+in my error table. I just never connected the message to my own buffer, which is the difference
+between knowing a fact and having been bitten by it.
+
 The boot sector it writes onto every disk is assembled by hand, as a byte array with its
 disassembly in the comments, and signs itself `GMBSoft!`.
 

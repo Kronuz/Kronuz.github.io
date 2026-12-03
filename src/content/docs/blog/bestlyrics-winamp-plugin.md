@@ -123,6 +123,14 @@ certified a script of their own. And the way it noticed a new song makes me smil
 eavesdropped on Winamp's window title as it changed, when the SDK header I was compiling
 against already had a message for exactly that.
 
+Set against its years, the good part was early. Keeping each site's rules in a downloadable
+script, apart from the program, is how scrapers are still built, while in 2001 a plugin that
+read a website, pureLYRICS included, broke every time the site did. The bad part was late: that
+server shipped in the year of Code Red and Nimda, the worms that swept the Internet through
+exactly that kind of thing, a web server listening where it shouldn't, and the year's biggest
+security news. I didn't connect it to my own little server. And when Windows XP turned its
+firewall on by default, in 2004, BLySP lost most of its peers before it had any.
+
 The final 2.8 installer, for Winamp 2 and 5, is on [its project
 page](/projects/early-work/bestlyrics/), and the full source, the language and its scripts are
 on GitHub at [Kronuz/BestLyrics](https://github.com/Kronuz/BestLyrics). If you install it for

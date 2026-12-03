@@ -118,6 +118,8 @@ You can [read the harness](snippet:emu6802-harness.cpp) and run it yourself; it 
 
 It is an odd feeling to code-review myself from 1999. The decoder is naive, the flags are clever, and the bugs sit exactly where the clever part met an edge case I never tested.
 
+For 1999, what stands out is what a student wasn't expected to know: a DOS extender for a flat address space, a peripheral chip emulated register by register, the flags reduced to a small vocabulary. What stands out the other way needed nothing from the future. Motorola's manual, with every flag of every instruction, was on my desk, and checking the emulator against it case by case is all the harness did 27 years later. Testing as a habit was only then being popularized, with JUnit and Kent Beck's *Extreme Programming Explained*, and it hadn't reached me.
+
 ## The archive that saved it
 
 The old version of this post ended with a lesson about shipping the source and archiving it somewhere that outlives the floppy. The source survived anyway, and not because of any discipline of mine. It survived because in December 2002 I zipped it up to post on a personal website, and that website's files were copied, untouched, from one machine to the next for twenty years.

@@ -71,6 +71,14 @@ Today it would have an idle task, a reaper for dead tasks, and an acknowledgment
 I never hit any of these because the philosophers never asked for them, and the philosophers
 were my whole test suite.
 
+For 2000, the part that holds up is that it is real. Operating systems courses usually settled
+for a simulation, processes as records in a list and a scheduler moving them between queues,
+with nothing ever interrupted. Mope switches real stacks on the real timer interrupt, and its
+forged frame is the same idea real kernels use to start a task, worked out alone. The rule I
+broke was not obscure: every reference on the PC's interrupt controller, Ralf Brown's list
+among them, says a timer handler that doesn't chain must acknowledge the interrupt. Mine just
+counted on chaining every time.
+
 They do eat well, though. The call that makes one eat is commented *"Delicioso espagueti"*
 ("delicious spaghetti").
 

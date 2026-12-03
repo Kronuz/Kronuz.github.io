@@ -99,8 +99,8 @@ were very serious about protecting their séance.
 
 ## Reading it again
 
-The code looks like what it is, the work of a kid who had learned C from his
-cousin and how to structure a program from nobody. `main` is a single function of **5,549 lines**, steered by 13
+The code looks like what it is, the work of someone who had learned C from his cousin and how
+to structure a program from nobody. `main` is a single function of **5,549 lines**, steered by 13
 labels and 31 `goto`s (`Boo`, `Booo`, `Booodos`, and so on). Today it would be a small state
 machine with a function per scene. But the first language I really learned was QuickBASIC,
 and I wrote my C the way I had written BASIC: top to bottom, jumping to a label whenever I
@@ -120,6 +120,15 @@ one byte past its end. The self-check, before deleting the program, overwrites i
 checking that the file opened, which on a write-protected floppy crashes instead. And a
 counter variable is named `caca`, which is Spanish for
 exactly what it sounds like.
+
+Measured against the mid-1990s instead of against today, the parts that stand out are the ones
+around the trick. Loading our own character set into the video card was something demos and
+polished commercial programs did, not hobby programs, and we drew every one of its 256
+characters by hand. A self-check that refuses to run a patched executable is what shareware
+authors used to protect their income; we used it to protect a joke. What stands out the other
+way is that none of the mess was the era's fault. Borland's compiler handled functions, arrays
+of strings and data files as well as any compiler does today, and nothing in it pushed us
+toward a `main` of 5,549 lines. That was BASIC habit, with nobody around to show me another way.
 
 It still runs, in [DOSBox](https://www.dosbox-staging.org/). The English and Spanish
 versions, the source, and the trick are on [its project page](/projects/early-work/ouija/) and

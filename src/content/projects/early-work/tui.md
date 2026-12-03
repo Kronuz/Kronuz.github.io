@@ -52,6 +52,13 @@ the month, so the 15th of January prints as "01". And the menu item *Borrar*, "d
 from the binary tree", is grayed out for good, with no code behind it. Deleting from a binary
 search tree was the hard part of that course.
 
+For 1998, what strikes me is where its shape came from. I hadn't seen Turbo Vision, so I copied
+the system I had seen, Windows: styles, show commands, message boxes, menus with their help in a
+status bar. I was learning one platform's ideas by building them on another, which taught me
+more than using either. What strikes me the other way is the copying. Version control was
+already free, in RCS and CVS, but I had never heard of either, and a floppy was the only
+repository I knew.
+
 Downloads: [four course projects built on it](/files/early-work/tui-projects.zip), with source:
 two field editors, a stack and queue visualizer, and a tree visualizer.
 

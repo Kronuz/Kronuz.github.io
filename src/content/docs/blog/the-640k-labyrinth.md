@@ -147,6 +147,14 @@ you are fighting with one point of energy, a cheat that never made it into the m
 what is wrong here comes from the same place: it was my first program longer than a few
 hundred lines, written alone and at night, and nobody read it but me.
 
+Against 1998 instead of today, the picture shifts. The books I learned from, LaMothe's
+included, mostly taught 320 by 200 in 256 colors, a mode where the whole screen fits in one
+64K window and none of the bank juggling exists. Going to 640 by 480 meant working past the
+book, and the bank table is where I did it. The 640K wall is the other side of that coin: it
+was already avoidable, and not only with Watcom. DJGPP, a free 32-bit C compiler for DOS, was
+out, and so was Allegro, a free game library built on it. I didn't know either existed. What I
+was missing that year wasn't skill, it was a telephone line.
+
 ## One instruction
 
 To run it today in [DOSBox](https://www.dosbox-staging.org/), the game needed exactly one
