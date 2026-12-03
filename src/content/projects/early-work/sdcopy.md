@@ -18,6 +18,30 @@ Its images start with an eight-byte header (the letters `GMB`, a disk type, then
 heads and sectors per track), so changing the header is enough to write an image onto a disk
 of a different geometry. With an image in hand, the boot sector and FAT were mine to edit.
 
+## Reading it again
+
+The disk loop does what floppies demand: when a read or write fails it resets the controller
+and tries again, up to three times, and both operations share one short assembly routine that
+does it. That part I would keep.
+
+A track that still fails after three tries is reported on screen and then left out of the
+image file. Every track after it shifts back into its place, so the image is corrupt, and you
+find out only when you write it back to a disk. Today it would write filler for the unreadable
+sectors and keep a list of them. I tested it with good disks; a bad one would have shown me.
+
+Floppies read through DMA, and the PC's DMA controller can't cross a 64K boundary in physical
+memory. The track buffer is 10,752 bytes from the heap, put wherever the heap had room, so
+whenever it happens to straddle such a boundary, every track fails with the same error, three
+times each. The funny part is that my own error table has the message for exactly that error,
+*"El DMA sobrepasó los 64K bytes"* ("DMA crossed the 64K boundary"). The usual trick is to
+allocate twice the size and use the half that doesn't straddle.
+
+My drive-type constants don't match the BIOS's numbering either, so a 5¼-inch 1.2 MB drive is
+shown as a 3½-inch 720K one, and refused for 1.2 MB disks.
+
+The boot sector it writes onto every disk is assembled by hand, as a byte array with its
+disassembly in the comments, and signs itself `GMBSoft!`.
+
 Downloads: [SDCopy with its source](/files/early-work/sdcopy.zip).
 
 Source and history on GitHub: [Kronuz/SDCopy](https://github.com/Kronuz/SDCopy), with the source and a few typos fixed.

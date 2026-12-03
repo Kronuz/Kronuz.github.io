@@ -5,7 +5,7 @@ description: "A code-verified look at pyScss, the Sass compiler I wrote in Pytho
 excerpt: "Sass looks like CSS with variables, but it is really a small typed programming language: colors that add, numbers that carry units and cancel them. I rebuilt about 95% of it in Python. Here is how the compiler actually works, from the C scanner to the color math."
 date: 2026-07-25
 series: "Opening Boxes"
-seriesOrder: 4
+seriesOrder: 7
 tags:
   - opening-boxes
   - python

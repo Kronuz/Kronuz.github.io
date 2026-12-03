@@ -7,7 +7,7 @@ date: 2026-07-16
 authors: kronuz
 featured: true
 series: "Opening Boxes"
-seriesOrder: 3
+seriesOrder: 6
 tags:
   - opening-boxes
   - retrocomputing

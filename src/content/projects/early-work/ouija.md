@@ -8,31 +8,16 @@ status: completed
 seriesOrder: 1
 ---
 
-The first program I was ever proud of. My cousin **Victor Bravo** and I wrote it in 1991
-(the oldest source files are dated July 4 of that year), in C with Borland's compiler, as an
-improved version of an electronic ouija program that was going around at the time. That one
-was called *Wizard*, and its only medium was named Liza. Ours had a cast of wandering souls,
-better effects, and a red warning that the "OUIJA magick is nothing to fool with".
+The first program I was ever proud of. My cousin **Victor Bravo** and I wrote it in 1991, when I
+was eleven, in C with Borland's compiler, as a better version of the electronic ouija Victor
+had scared me with. A soul named Sonya (or another) takes over the computer, and after a
+dramatic search for souls with answers, the screen spells out a reply to your question. It is
+almost always right, thanks to a trick only whoever sits at the keyboard knows.
 
 ![The ouija board running: a red warning box, the Spiritual Answering's Virtual System banner, Latin incantations under an inverted pentagram, and the prompt "sonya, please respond to the following question".](/img/projects/early-work/ouija.png)
 
-It asks you to repeat an incantation, a soul named Sonya (or another) takes over the computer,
-and then you must ask, politely: *"Sonya, please respond to the following question"*. After a
-dramatic search for souls with answers, the screen spells out a reply, and it is almost always
-right.
-
-The trick is in the politeness. Press `.` while typing that sentence and the program switches
-to hidden typing: whatever you type is stored as the answer, while the screen keeps printing
-*"Sonya, please respond to the following question"*, one letter per keystroke, as if you were
-typing it. Press `.` again to switch back, then let your friend ask aloud. I wrote in 2002 that
-"if you go too far and scare someone far beyond acceptable (and believe me, this is real easy
-once you've got them) tell him about the trick". I stand by that advice.
-
-The show starts before the first question. On launch the screen announces "System missing
-or er...", sprays random characters to a scatter of beeps, and declares the system
-possessed. And the program checks its own executable on every run: patch it, and it delivers
-a rude goodbye and deletes itself. Two kids were very serious about protecting their
-séance.
+The whole story, the trick, and everyone it scared are in
+[Sonya, Please Respond](/blog/electronic-ouija-board/).
 
 Downloads: [English and Spanish binaries](/files/early-work/ouija.zip) and the
 [source of the Spanish version](/files/early-work/ouija_src.zip), rebuilt in 2002.

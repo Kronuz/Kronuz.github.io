@@ -6,7 +6,7 @@ excerpt: "Dubalu needed search, so I wrote one in C++. Xapiand is not a new inve
 date: 2026-07-28
 featured: true
 series: "Opening Boxes"
-seriesOrder: 5
+seriesOrder: 8
 tags:
   - opening-boxes
   - distributed-systems
