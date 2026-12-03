@@ -110,7 +110,7 @@ None of these broke a classroom exercise that I know of. Students mostly loaded,
 - **Memory shifts lost their carry.** The carry test checks bit 8 of the operand, but a memory operand is a byte, so bit 8 is always zero.
 - **One bug the harness could not see** sits in the pacing code: `if((op&0xf==7)&&op>=0x90)`. In C, `==` binds tighter than `&`, so that reads `op & 0`, and the line never fires.
 
-You can [read the harness](snippet:emu6802-harness.cpp) and run it yourself; it needs nothing but a C++ compiler and the original source. The source now lives at [Kronuz/Emu6802](https://github.com/Kronuz/Emu6802), where the harness grew to 25 cases and each bug above got its own pull request. All 25 now match the real chip. The 2002 executable still has the bugs, until I rebuild it with Open Watcom.
+You can [read the harness](snippet:emu6802-harness.cpp) and run it yourself; it needs nothing but a C++ compiler and the original source. The source now lives at [Kronuz/Emu6802](https://github.com/Kronuz/Emu6802), where the harness grew to 25 cases and each bug above got its own pull request. All 25 now match the real chip, and the executable is rebuilt with [Open Watcom 2](https://github.com/open-watcom/open-watcom-v2), so the fixes run in DOSBox too. The source needed only two changes to build: a `repnz` that newer Watcom spells `rep`, and two functions that never said they return nothing.
 
 It is an odd feeling to code-review myself from 1999. The decoder is naive, the flags are clever, and the bugs sit exactly where the clever part met an edge case I never tested.
 
