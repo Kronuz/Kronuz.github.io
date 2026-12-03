@@ -5,7 +5,7 @@ description: "Fantástico Laberinto, the 640x480 256-color DOS game I wrote in o
 excerpt: "For my first programming course I handed in a game: VESA graphics, my own interrupt handlers, a user manual nobody asked for, and a 640K wall I did not know how to climb. The professors did not believe I wrote it. Twenty-eight years later, I read it again."
 date: 2026-12-02
 series: "Opening Boxes"
-seriesOrder: 3
+seriesOrder: 4
 project: early-work
 tags:
   - opening-boxes

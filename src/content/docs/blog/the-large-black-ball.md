@@ -6,7 +6,7 @@ excerpt: "Instagram Server loaded 28,000 modules just to start, and its dependen
 date: 2026-08-20
 featured: true
 series: "Opening Boxes"
-seriesOrder: 9
+seriesOrder: 10
 tags:
   - opening-boxes
   - python

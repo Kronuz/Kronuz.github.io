@@ -5,7 +5,7 @@ description: "BestLyrics, the Winamp plugin I wrote from 2001 to 2006: it found 
 excerpt: "Nobody translates a program they don't use. BestLyrics, my Winamp lyrics plugin, was translated into thirteen languages by people I never met, including Basque and Icelandic. This is the plugin, the scripting language I built for it, and the security hole I only see now."
 date: 2026-12-02
 series: "Opening Boxes"
-seriesOrder: 5
+seriesOrder: 6
 project: early-work
 tags:
   - opening-boxes

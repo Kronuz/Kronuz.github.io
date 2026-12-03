@@ -104,8 +104,10 @@ cousin and everything else on his own, by trying things. `main` is a single func
 labels and 31 `goto`s (`Boo`, `Booo`, `Booodos`, and so on). Today it would be a small state
 machine with a function per scene. But the first language I really learned was QuickBASIC,
 and I wrote my C the way I had written BASIC: top to bottom, jumping to a label whenever I
-needed to be somewhere else. I had no teachers and no books, only the odd tutorial, and
-nothing I read ever showed me a program bigger than a page. The first real book on C I read
+needed to be somewhere else. I had no teachers and no books on C, only the odd tutorial, and
+nothing I read ever showed me a program bigger than a page. The one book I had was a borrowed
+one on assembly, which I had learned, [viruses included](/blog/the-forbidden-layer/), long
+before I learned C properly. The first real book on C I read
 came years later, in my university's library, and it was so good I had it photocopied. I wish
 I could remember its name.
 

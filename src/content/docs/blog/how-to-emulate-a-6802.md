@@ -5,7 +5,7 @@ description: "Emu6802, the Motorola 6802 emulator I wrote in C++ with Watcom and
 excerpt: "As a student I wrote an emulator for the Motorola 6802, and the school adopted it to teach computer architecture to more than a thousand students. I wrote here that its source was lost. It was not. This is the real code, and the bugs I can finally see in it."
 date: 2026-07-01
 series: "Opening Boxes"
-seriesOrder: 4
+seriesOrder: 5
 tags:
   - opening-boxes
   - emulation
