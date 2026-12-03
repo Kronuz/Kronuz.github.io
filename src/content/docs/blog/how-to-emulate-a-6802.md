@@ -30,6 +30,8 @@ From 1999 the Instituto Tecnológico de Morelia used it in every Computer Archit
 
 ![The 2026 build's splash screen in DOSBox: "Emu6802 v1.11 Beta por German Mendez Bravo", a simulator-interpreter and assembler for Motorola's MC6802, licensed to the Instituto Tecnológico de Morelia, over a stern paragraph of copyright warnings.](/img/projects/early-work/emu6802-splash.png)
 
+The splash claims ©1992 to 1999, though Emu6802 was born in 1999. The 1992 most likely belongs to GMBSoft, the "brand" I signed everything with: GMB for German Mendez Bravo, plus a *Soft* borrowed from Microsoft. It's on the title screen of [Fantástico Laberinto](/blog/the-640k-labyrinth/) and in the boot sector of [SDCopy](/projects/early-work/sdcopy/), too.
+
 ## A decoder shaped like a tree
 
 My reconstruction showed the textbook design: one big `switch` on the opcode. The real one has no switch. I wrote a tree of ranges, splitting the 256 opcodes in half and in half again until a chain of `if`s picked out the instruction:
