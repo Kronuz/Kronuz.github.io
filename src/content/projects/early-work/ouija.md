@@ -2,14 +2,14 @@
 title: Electronic Ouija Board
 label: Ouija
 tagline: An "expert system" that reads your mind, with a little help
-description: A DOS ouija board my cousin Victor Bravo and I wrote in 1991, in C, with a secret hidden-typing trick that let the person at the keyboard write the spirits' answers.
+description: A DOS ouija board my cousin Victor Bravo and I wrote in the mid-1990s, in C, with a secret hidden-typing trick that let the person at the keyboard write the spirits' answers.
 tech: [C, DOS, Borland C++]
 status: completed
 seriesOrder: 1
 ---
 
-The first program I was ever proud of. My cousin **Victor Bravo** and I wrote it in 1991, when I
-was eleven, in C with Borland's compiler, as a better version of the electronic ouija Victor
+The first program I was ever proud of. My cousin **Victor Bravo** and I wrote it in the
+mid-1990s (its first file of ours is from 1996), in C with Borland's compiler, as a better version of the electronic ouija Victor
 had scared me with. A soul named Sonya (or another) takes over the computer, and after a
 dramatic search for souls with answers, the screen spells out a reply to your question. It is
 almost always right, thanks to a trick only whoever sits at the keyboard knows.

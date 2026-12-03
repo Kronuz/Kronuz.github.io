@@ -2,13 +2,13 @@
 title: Text User Interface
 label: TUI
 tagline: Windows, menus and shadows in DOS text mode
-description: A windowing text user interface for DOS, written in 1997 for my school projects before I knew Borland had already given Turbo Vision away.
+description: A windowing text user interface for DOS, written in 1998 for my school projects before I knew Borland had already given Turbo Vision away.
 tech: [C++, DOS, Borland C++]
 status: completed
-seriesOrder: 2
+seriesOrder: 3
 ---
 
-In 1997 I wanted my school projects to look like Borland's own DOS tools, so I wrote the
+In 1998 I wanted my school projects to look like Borland's own DOS tools, so I wrote the
 windowing system myself: overlapping windows with z-order and shadows, resizing and moving,
 menus, and common dialogs, all in 80 by 25 text mode with Borland C/C++ 3.0.
 
@@ -16,7 +16,7 @@ menus, and common dialogs, all in 80 by 25 text mode with Borland C/C++ 3.0.
 
 Just as it worked, I got a telephone line, found the Internet, and learned that Borland had
 already written one, [Turbo Vision](https://en.wikipedia.org/wiki/Turbo_Vision), and had made
-it free that same year. I was disappointed for about a week. Then I kept using mine, in nearly
+it free the year before. I was disappointed for about a week. Then I kept using mine, in nearly
 every project for the rest of my degree, and what it taught me about how a user interface
 actually works (redrawing, focus, what a window owes the windows under it) was worth more than
 the time.

@@ -97,7 +97,7 @@ than half of everything the game allocates. There was nothing left for sound, or
 what I wanted to add next. That is why it has none.
 
 The fix had been in front of me all along. Every time I started *Doom* I saw a small banner,
-*DOS/4GW*, and wondered what it was. I didn't have a telephone line in 1998, so there was no
+*DOS/4GW*, and wondered what it was. I didn't have a telephone line yet, so there was no
 Internet to ask. When I finally could, I learned that id had built *Doom* with **Watcom C**
 and a DOS extender, Rational Systems' DOS/4GW, which runs a program in protected mode with
 all the memory the machine has. I was thrilled, and a little stung, because I had paid for that

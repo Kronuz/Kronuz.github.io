@@ -1,11 +1,11 @@
 ---
 title: "Sonya, Please Respond"
 subtitle: "The ouija board my cousin and I wrote in C, and everyone it scared."
-description: "In 1991, at eleven, I wrote an electronic ouija board in Borland C with my cousin Victor Bravo: a fake crash, a hand-drawn font, a pentagram, souls that answered your questions, and a hidden trick that made them always right. This is how it worked, who it scared, and what I see reading it again."
+description: "In the mid-1990s I wrote an electronic ouija board in Borland C with my cousin Victor Bravo: a fake crash, a hand-drawn font, a pentagram, souls that answered your questions, and a hidden trick that made them always right. This is how it worked, who it scared, and what I see reading it again."
 excerpt: "My cousin scared me with an electronic ouija board. Then we wrote a better one and went on rounds scaring everyone we knew. One friend kissed the monitor. Another started praying in Latin."
 date: 2026-12-02
 series: "Opening Boxes"
-seriesOrder: 1
+seriesOrder: 2
 project: early-work
 tags:
   - opening-boxes
@@ -31,11 +31,16 @@ laugh.
 My cousin, **Victor Bravo**, is four years older than me, and he had an older electronic
 ouija, a program called *Wizard* whose only medium was named Liza. He used it on me first, and
 it worked, a little. Then I found out how, and that Liza was full of bugs, and we got so excited
-that we decided to write a better one. That was 1991, in Mexico City, and I was eleven. Victor
-was the one who had taught me C, though by then I had long since passed him, so we split the
-work: I sat at the keyboard and coded, and Victor came up with how things should work, and
-with many of the phrases the souls say. The
-oldest source files are dated July 4 of that year, written with Borland's compiler.
+that we decided to write a better one. Victor was the one who had taught me C, though by then I had long since passed him, so we split the work: I sat at the keyboard
+and coded, in C with Borland's compiler, and Victor came up with how things should work, and
+with many of the phrases the souls say.
+
+For years I said we wrote it in 1991, and I put that year on my website in 2002, but it can't
+be right: in 1991 I was sent to spend a year in Italy. The files agree. The only ones from 1991
+are the graphics and keyboard routines we built it on, Mark Betz's, from the Gamers Programming
+Workshop, which is probably where my 1991 came from. The first dates that are ours are from
+August 1996, on the little tool that stamps the program for its self-check. So it was the
+mid-1990s.
 
 Ours had more of everything. A cast of wandering souls instead of one medium, each with a name
 and a number. A warning box that promised *"THIS IS NOT A FARCE!!! As a former follower in the
@@ -94,7 +99,7 @@ were very serious about protecting their séance.
 
 ## Reading it again
 
-The code looks like what it is, the work of an eleven-year-old who had learned C from his
+The code looks like what it is, the work of a kid who had learned C from his
 cousin and how to structure a program from nobody. `main` is a single function of **5,549 lines**, steered by 13
 labels and 31 `goto`s (`Boo`, `Booo`, `Booodos`, and so on). Today it would be a small state
 machine with a function per scene. But the first language I really learned was QuickBASIC,

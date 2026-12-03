@@ -5,7 +5,7 @@ tagline: A VESA labyrinth game for a first programming course
 description: The 1998 Programming I final project that took months of demos to convince my professors I had written it, a 640x480 256-color DOS game in one 3,189-line C file.
 tech: [C, DOS, VESA]
 status: completed
-seriesOrder: 3
+seriesOrder: 2
 ---
 
 *Fantástico Laberinto* ("Fantastic Labyrinth", Flab on the old site) was my final project for

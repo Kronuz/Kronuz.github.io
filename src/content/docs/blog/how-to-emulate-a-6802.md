@@ -28,6 +28,8 @@ It speaks Spanish throughout: *Ayuda* (help), *Ejecuta* (run), *Animar* (animate
 
 From 1999 the Instituto Tecnológico de Morelia used it in every Computer Architecture I and Digital Systems II course. Over seven semesters, more than **a thousand students** in two degree programs learned how a processor thinks on it, and most of them had no idea a classmate wrote it.
 
+![The 2026 build's splash screen in DOSBox: "Emu6802 v1.11 Beta por German Mendez Bravo", a simulator-interpreter and assembler for Motorola's MC6802, licensed to the Instituto Tecnológico de Morelia, over a stern paragraph of copyright warnings.](/img/projects/early-work/emu6802-splash.png)
+
 ## A decoder shaped like a tree
 
 My reconstruction showed the textbook design: one big `switch` on the opcode. The real one has no switch. I wrote a tree of ranges, splitting the 256 opcodes in half and in half again until a chain of `if`s picked out the instruction:
@@ -111,6 +113,8 @@ None of these broke a classroom exercise that I know of. Students mostly loaded,
 - **One bug the harness could not see** sits in the pacing code: `if((op&0xf==7)&&op>=0x90)`. In C, `==` binds tighter than `&`, so that reads `op & 0`, and the line never fires.
 
 You can [read the harness](snippet:emu6802-harness.cpp) and run it yourself; it needs nothing but a C++ compiler and the original source. The source now lives at [Kronuz/Emu6802](https://github.com/Kronuz/Emu6802), where the harness grew to 25 cases and each bug above got its own pull request. All 25 now match the real chip, and the executable is rebuilt with [Open Watcom 2](https://github.com/open-watcom/open-watcom-v2), so the fixes run in DOSBox too. The source needed only two changes to build: a `repnz` that newer Watcom spells `rep`, and two functions that never said they return nothing.
+
+![The rebuilt emulator five F10 presses in. Memory starts out full of noise, and the emulator disassembles whatever is there, so `???` marks bytes that aren't 6800 opcodes; the green bar is the program counter, at 0008.](/img/projects/early-work/emu6802-trace.png)
 
 It is an odd feeling to code-review myself from 1999. The decoder is naive, the flags are clever, and the bugs sit exactly where the clever part met an edge case I never tested.
 

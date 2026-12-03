@@ -8,7 +8,7 @@ seriesOrder: 4
 ---
 
 My Numerical Analysis professor asked us to implement the methods from the course. That
-seemed too boring to stop at, so FANSolver (1998 to 1999, Visual C++ 6.0 and MFC) wraps them
+seemed too boring to stop at, so FANSolver (1999, Visual C++ 6.0 and MFC) wraps them
 in a dark, bitmap-skinned interface that looked like nothing else on a Windows 98 desktop.
 
 ![FANSolver's equation solver: a configuration panel, a plot of a function and its derivative, the expression, and a table of iterations converging on a root.](/img/projects/early-work/fansolver.png)

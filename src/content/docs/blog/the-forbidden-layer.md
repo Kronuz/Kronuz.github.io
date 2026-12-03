@@ -6,14 +6,14 @@ excerpt: "As a teenager I fell in love with the layer of the machine you are not
 date: 2026-06-24
 featured: true
 series: "Opening Boxes"
-seriesOrder: 2
+seriesOrder: 1
 tags:
   - opening-boxes
   - assembly
   - reverse-engineering
 ---
 
-*The box from [The Boy Who Opened Boxes](/blog/the-boy-who-kept-opening-the-box/) underneath all the others. I am going to be careful here, and a little vague on purpose, for reasons I will explain.*
+*The first box from [The Boy Who Opened Boxes](/blog/the-boy-who-kept-opening-the-box/), the one underneath all the others. I am going to be careful here, and a little vague on purpose, for reasons I will explain.*
 
 This is the part of my story most easily misunderstood, so let me set the terms before I tell it. As a teenager in 1990s Mexico City I fell completely in love with the layer of the machine you are not supposed to touch. Not the language you write in. The machine code underneath it, the actual bytes the processor runs, and the system calls beneath *those*. I am going to tell you what that taught me and why it mattered, and I am deliberately **not** going to name specific targets or walk through anything whose only use is to do harm. The specifics stay in the past where they belong. The method, and the fascination, are the parts worth keeping.
 
