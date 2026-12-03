@@ -99,17 +99,11 @@ were very serious about protecting their séance.
 
 ## Reading it again
 
-The code looks like what it is, the work of someone who had learned the basics of C from his
-cousin and everything else on his own, by trying things. `main` is a single function of **5,549 lines**, steered by 13
+The code looks like what it is. `main` is a single function of **5,549 lines**, steered by 13
 labels and 31 `goto`s (`Boo`, `Booo`, `Booodos`, and so on). Today it would be a small state
-machine with a function per scene. But the first language I really learned was QuickBASIC,
-and I wrote my C the way I had written BASIC: top to bottom, jumping to a label whenever I
-needed to be somewhere else. I had no teachers and no books on C, only the odd tutorial, and
-nothing I read ever showed me a program bigger than a page. The one book I had was a borrowed
-one on assembly, which I had learned, [viruses included](/blog/the-forbidden-layer/), long
-before I learned C properly. The first real book on C I read
-came years later, in my university's library, and it was so good I had it photocopied. I wish
-I could remember its name.
+machine with a function per scene. But QuickBASIC came first, and I had picked up C on my own,
+so I wrote it the way I had written BASIC: top to bottom, jumping to a label whenever I needed
+to be somewhere else.
 
 The souls' names and their answers are stored as code: 4,496 lines like `badguy[0]=68; //
 D`, one character per line, 77% of the file. That was on purpose. A table of strings would
@@ -135,10 +129,8 @@ around the trick. Loading our own character set into the video card was somethin
 polished commercial programs did, not hobby programs, and we drew every one of its 256
 characters by hand. A self-check that refuses to run a patched executable is what shareware
 authors used to protect their income; we used it to protect a joke. What stands out the other
-way is that none of the mess was the era's fault. Borland's compiler handled functions, arrays
-of strings and data files as well as any compiler does today, and nothing in it pushed us
-toward a `main` of 5,549 lines. That was BASIC habit, practiced alone, with nobody around to
-show me another way.
+way is that none of the mess was the era's fault: Borland's compiler handled functions, arrays
+of strings and data files as well as any compiler does today. The giant `main` was BASIC habit.
 
 It still runs, in [DOSBox](https://www.dosbox-staging.org/). The English and Spanish
 versions, the source, and the trick are on [its project page](/projects/early-work/ouija/) and
