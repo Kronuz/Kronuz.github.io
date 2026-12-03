@@ -112,11 +112,15 @@ came years later, in my university's library, and it was so good I had it photoc
 I could remember its name.
 
 The souls' names and their answers are stored as code: 4,496 lines like `badguy[0]=68; //
-D`, one character per line, 77% of the file. The instinct behind it was right. For the English
-version I later wrote two little programs, `GUYS` and `QUOTES`, that showed each Spanish
-phrase, asked for its translation, and generated the source. Their output just should have been a table
-of strings. Whether we meant it or not, it had an effect we would have loved: not one answer
-appears as readable text inside the executable.
+D`, one character per line, 77% of the file. That was on purpose. A table of strings would
+have put every answer in plain sight for anyone who opened the executable in a file viewer, and
+I didn't want anyone peeking: written one character at a time, not one answer appears as
+readable text inside it. It worked, at the cost of three quarters of the source. Today I'd keep
+the phrases in a table, scrambled, with a short loop to unscramble them as they're shown, which
+hides them just as well, and is the trick I did reach for years later in
+[BestLyrics](/blog/bestlyrics-winamp-plugin/). For the English version I later wrote two little
+programs, `GUYS` and `QUOTES`, that showed each Spanish phrase, asked for its translation, and
+generated the source, already halfway to that table.
 
 The bugs are the ones C hands every beginner. The program reads your name with `scanf("%s")`
 into ten bytes, so a long name tramples the stack. In the Spanish version every one of the ten
