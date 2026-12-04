@@ -18,6 +18,42 @@ import { kronuzDark, kronuzLight } from '@kronuz/starlight-core/styles/themes.mj
 import { BLOG_POST_COUNT, RECENT_POST_COUNT, SITE_DESCRIPTION, SITE_TITLE } from './src/consts';
 import { sidebarConfig } from './src/lib/sidebar.mjs';
 
+const SITE = 'https://kronuz.com';
+const SOCIAL = [
+	{ icon: 'github', label: 'GitHub', href: 'https://github.com/Kronuz' },
+	{ icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/kronuz/' },
+	{ icon: 'x.com', label: 'X', href: 'https://twitter.com/germbravo' },
+	{ icon: 'stackOverflow', label: 'Stack Overflow', href: 'https://stackoverflow.com/users/167522/kronuz' },
+	{ icon: 'email', label: 'Email', href: 'mailto:german.mb@gmail.com' },
+];
+// Who the site belongs to, for search engines: one Person (the blog's post author points
+// at the same /about/ page) tied to the profiles above, and the WebSite they publish.
+const ENTITY = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${SITE}/#website`,
+			url: `${SITE}/`,
+			name: 'Kronuz',
+			alternateName: SITE_TITLE,
+			description: SITE_DESCRIPTION,
+			publisher: { '@id': `${SITE}/#person` },
+		},
+		{
+			'@type': 'Person',
+			'@id': `${SITE}/#person`,
+			name: 'Germán Méndez Bravo',
+			alternateName: 'Kronuz',
+			url: `${SITE}/about/`,
+			image: 'https://github.com/Kronuz.png',
+			jobTitle: 'Software Engineer',
+			knowsAbout: ['Python', 'CPython', 'Lazy imports', 'PEP 810', 'C++', 'Search engines', 'Distributed systems'],
+			sameAs: SOCIAL.filter((s) => s.href.startsWith('https://')).map((s) => s.href),
+		},
+	],
+};
+
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join, extname } from 'node:path';
@@ -25,7 +61,7 @@ import { join, extname } from 'node:path';
 // https://astro.build/config
 export default defineConfig({
 	// Canonical URL of the deployed GitHub Pages site.
-	site: 'https://kronuz.com',
+	site: SITE,
 	// The all-posts dashboard moved from /all/ to /blog/all/ (to sit beside the
 	// projects dashboard at /projects/all/). Keep the old path working.
 	redirects: { '/all': '/blog/all', '/blog/threadpool': '/blog/workpool' },
@@ -88,6 +124,7 @@ export default defineConfig({
 				{ tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '167x167', href: '/apple-touch-icon-167.png' } },
 				{ tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '152x152', href: '/apple-touch-icon-152.png' } },
 				{ tag: 'link', attrs: { rel: 'manifest', href: '/manifest.webmanifest' } },
+				{ tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify(ENTITY) },
 			],
 			customCss: ['@kronuz/starlight-core/styles/blog.css', '@kronuz/starlight-core/styles/footer.css'],
 			// Code blocks use the Kronuz theme (dark + a light variant in the
@@ -100,13 +137,7 @@ export default defineConfig({
 				shiki: { langs: restLangs },
 				plugins: [pluginRestCurl()],
 			},
-			social: [
-				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Kronuz' },
-				{ icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/kronuz/' },
-				{ icon: 'x.com', label: 'X', href: 'https://twitter.com/germbravo' },
-				{ icon: 'stackOverflow', label: 'Stack Overflow', href: 'https://stackoverflow.com/users/167522/kronuz' },
-				{ icon: 'email', label: 'Email', href: 'mailto:german.mb@gmail.com' },
-			],
+			social: SOCIAL,
 			plugins: [
 				starlightBlog({
 					title: 'Blog',
@@ -122,7 +153,7 @@ export default defineConfig({
 						kronuz: {
 							name: 'Germán Méndez Bravo',
 							title: 'Software Engineer · Python & Systems Infra',
-							url: 'https://github.com/Kronuz',
+							url: `${SITE}/about/`,
 							picture: 'https://github.com/Kronuz.png',
 						},
 					},
@@ -182,7 +213,7 @@ export default defineConfig({
 			name: 'kz-brand-host-case',
 			hooks: {
 				'astro:build:done': async ({ dir, logger }) => {
-					// .xml (feed + sitemap) is never branded; HTML is branded, then the machine
+					// .xml (feed + sitemap) and robots.txt are never branded; HTML is branded, then the machine
 					// tags below are restored to the lowercase host.
 					const exts = new Set(['.html', '.txt', '.js', '.css', '.json']);
 					const needle = `//${SITE_TITLE.toLowerCase()}`;
@@ -195,7 +226,7 @@ export default defineConfig({
 							const p = join(d, ent.name);
 							if (ent.isDirectory()) {
 								await walk(p);
-							} else if (exts.has(extname(ent.name))) {
+							} else if (exts.has(extname(ent.name)) && ent.name !== 'robots.txt') {
 								const s = await readFile(p, 'utf8');
 								if (!s.includes(needle)) continue;
 								let out = s.replaceAll(needle, branded);
@@ -203,6 +234,8 @@ export default defineConfig({
 									// Keep feed-autodiscovery, canonical, and social URLs on the
 									// canonical lowercase host so readers/crawlers accept them.
 									out = out.replace(machineTag, (tag) => tag.replaceAll(branded, needle));
+									// Structured data is machine-read too.
+									out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (block) => block.replaceAll(branded, needle));
 								}
 								await writeFile(p, out);
 								files++;
