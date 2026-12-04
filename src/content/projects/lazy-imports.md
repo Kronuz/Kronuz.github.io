@@ -7,8 +7,7 @@ logo: /img/about/python.svg
 repo: https://github.com/facebookincubator/cinder
 website: https://peps.python.org/pep-0810/
 status: shipped
-featured: true
-order: 0
+order: 3.5
 related:
   - the-large-black-ball
   - twice-to-the-steering-council
