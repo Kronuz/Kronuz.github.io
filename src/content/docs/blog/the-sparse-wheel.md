@@ -190,7 +190,7 @@ It is the honest mirror of the fit table: stash is the right answer only where t
 
 ## The one new idea in the pile
 
-Plenty of the [sixty-odd familiars](/blog/session-zero/) have a well-known stand-in: a thread pool is `std::jthread` and a real queue, strict numeric parsing is `std::from_chars`. I would have put the scheduler on that list too. *A scheduler is an [Asio](https://github.com/chriskohlhoff/asio) timer*, I assumed, until I measured it under fourteen writers and watched its p99 climb past a hundred microseconds at every depth I tried. And the scheduler is only stash wearing a hat; the idea is the wheel underneath.
+Plenty of the [other familiars](/blog/session-zero/) have a well-known stand-in: a thread pool is `std::jthread` and a real queue, strict numeric parsing is `std::from_chars`. I would have put the scheduler on that list too. *A scheduler is an [Asio](https://github.com/chriskohlhoff/asio) timer*, I assumed, until I measured it under fourteen writers and watched its p99 climb past a hundred microseconds at every depth I tried. And the scheduler is only stash wearing a hat; the idea is the wheel underneath.
 
 So stash is the one familiar I could not swap for something better known, and its novelty is narrow: a timer structure whose insert never stalls another thread while it still answers what is due. It started life as the reason one thread in a search engine could afford to sleep. It deserves a wider audience than that.
 

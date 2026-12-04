@@ -4,7 +4,7 @@ subtitle: "Small C++ libraries, one search engine, and the campaign to open them
 description: "An introduction to Familiars, a collection of standalone C++ building blocks that began with libraries from Xapiand and grew beyond it. Each post opens one library on its own terms: the constraint that forced its shape, the gnarly bit it ships with, and where it is the right tool. This is the setup: the world, the party, and the rules of the campaign."
 excerpt: "I spent years building a distributed search engine, and when I came back to it years later, the tools were what I most wanted to keep. The first Familiars came out of Xapiand; other building blocks joined later. This is the campaign to open them, one at a time."
 date: 2026-07-29
-lastUpdated: 2026-11-22
+lastUpdated: 2026-12-03
 featured: true
 series: "Familiars"
 seriesOrder: 0
@@ -18,7 +18,7 @@ tags:
 
 I spent the better part of a decade building a distributed search engine. [Xapiand](https://github.com/Kronuz/Xapiand) wraps a daemon around [Xapian](https://xapian.org): the cluster, the replication, the storage, the geometry, the network, everything you have to build *around* a good index to make it a real server. That story is [its own post](/blog/a-search-engine-from-scratch/). This is not that story.
 
-When I came back to the engine years later, what I most wanted to keep was the **tools**. This year, whenever a piece of Xapiand was sharp enough and self-contained enough to live on its own, I carved it out into its own repository, gave it a real README and a test suite, and let it stand up by itself. Other pieces joined from new systems and independent work. There are about ninety now, mapped on the [Familiars page](https://kronuz.com/cpp-libraries/): a lock-free timer, a signal-safe crash tracer, a fantasy-name generator, a triangular mesh for the whole planet, an integer with no ceiling. Small things. Sharp things.
+When I came back to the engine years later, what I most wanted to keep was the **tools**. This year, whenever a piece of Xapiand was sharp enough and self-contained enough to live on its own, I carved it out into its own repository, gave it a real README and a test suite, and let it stand up by itself. Other pieces joined from new systems and independent work. The whole set is mapped on the [Familiars page](https://kronuz.com/cpp-libraries/): a lock-free timer, a signal-safe crash tracer, a fantasy-name generator, a triangular mesh for the whole planet, an integer with no ceiling. Small things. Sharp things.
 
 This series opens them, one at a time.
 
@@ -44,7 +44,9 @@ The campaign follows the libraries through loose chapters, each a cluster of rel
 - **Bytes and persistence.** How data survives a crash and a wire: a crash-safe append-only store, three interchangeable compression codecs, a MessagePack value type, a condensed sortable UUID, an integer with no ceiling, a [number codec](/blog/sortable/) whose bytes sort like the numbers, a [term dictionary](/blog/fst/) at a few bytes a word, the [filter](/blog/fusefilter/) in front of it, and a [log and a Raft core](/blog/consensus/) that never acknowledge too early.
 - **Space and sound.** Domain algorithms: the Hierarchical Triangular Mesh that turns the planet into terms, geodetic coordinate math, phonetic matching, string similarity.
 - **Compile-time magic.** The things that run before `main` does: compile-time hashing and character classification, reflective enums, a [trie made of types](/blog/ctrie/).
-- **The bag of holding.** And a heap of tiny, honest helpers too small for a post of their own, tipped out onto the table together at the end.
+- **The bag of holding.** A heap of tiny, honest helpers too small for a post of their own, tipped out onto the table together.
+- **Trust.** What has to hold when everything else fails: the [crash states](/blog/faultlab-crash-states/) a store must survive when power leaves, and the [keys that stay home](/blog/pki-keys-stay-home/).
+- **The epilogue.** [How the pieces fit](/blog/cpp-puzzle-pieces/): three systems built from the same box, and the pieces that flowed back into it.
 
 ## The rules of this table
 

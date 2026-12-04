@@ -6,19 +6,21 @@ excerpt: "Pulling a search engine apart into small libraries only proves the cod
 date: 2026-12-03
 series: "Familiars"
 seriesOrder: 41
+chapter: "Epilogue"
+featured: true
 tags:
   - c++
   - familiars
   - architecture
 ---
 
-For a decade, [Xapiand](/projects/xapiand/) was where my C++ went to live. Its parts grew up in one repository: a [libev](http://software.schmorp.de/pkg/libev.html) event loop, a Raft core, a Haystack-style storage log, geospatial indexing on a Hierarchical Triangular Mesh, and all the small utilities that hold a server together. Nothing was tangled on purpose. Everything could still reach everything else.
+[Session Zero](/blog/session-zero/) opened the [Familiars](https://kronuz.com/cpp-libraries/) as a party of small, sharp C++ libraries, the first of them carved out of [Xapiand](/projects/xapiand/), and every post since has opened one of them on its own terms. This one steps back to look at the whole table.
 
-Over time I pulled those parts out into standalone libraries, the [Familiars](https://kronuz.com/cpp-libraries/), and kept writing new ones next to them. The catalog keeps growing, so I have stopped quoting a number. Extraction on its own proves very little, though: a library that compiles in its own repository has only shown that it can be moved. The test I cared about was whether *different* systems could be built from the same box, and whether the box got better for it. Three have been, and the pieces now travel in both directions.
+Extraction on its own proves very little: a library that compiles in its own repository has only shown that it can be moved. The test I cared about was whether *different* systems could be built from the same box, and whether the box got better for it. Three have been, and the pieces now travel in both directions.
 
 ## The framework trap
 
-Most attempts to make a large C++ codebase reusable end in the same place: a `common` library. Someone moves the string type, the allocator hooks, a base class and a logging singleton into it, and from then on every project that wants one hash function swallows the whole universe to get it.
+Inside Xapiand nothing was tangled on purpose, yet everything could reach everything else. Most attempts to make a large C++ codebase reusable end in the same place: a `common` library. Someone moves the string type, the allocator hooks, a base class and a logging singleton into it, and from then on every project that wants one hash function swallows the whole universe to get it.
 
 So the Familiars follow a short set of rules, and the [catalog's AGENTS.md](https://github.com/Kronuz/cpp-libraries/blob/main/AGENTS.md) spells them out for people and coding agents alike. Each library is one idea in its own repository, with a README, a test suite, usually a small demo, and one CMake target named after it. There is no umbrella header, no common runtime and no registration step. Most are header-only, and more than half pull in nothing first-party at all. A library brings its own dependencies through `FetchContent`, and builds its tests only when it is the top-level project, so you never compile a test suite you are not running.
 

@@ -7,6 +7,7 @@ date: 2026-11-11
 authors: kronuz
 series: "Familiars"
 seriesOrder: 34
+chapter: "Lock-Free"
 tags:
   - familiars
   - cpp
