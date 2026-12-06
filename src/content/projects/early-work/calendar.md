@@ -1,12 +1,16 @@
 ---
 title: Calendar
 tagline: A perpetual Julian-Gregorian calendar for DOS
-description: Two recovered versions of a Spanish text-mode calendar for DOS, with the original source, executables and holiday file.
+description: A Spanish text-mode calendar for DOS, inspired by the perpetual calendar my grandfather built and patented.
 tech: [C, C++, DOS]
 repo: https://github.com/Kronuz/Calendar
 status: completed
-seriesOrder: 9
+seriesOrder: 3
 ---
+
+My grandfather built a physical perpetual calendar. He got a patent for it, and the local
+newspaper ran a story about it. I learned a lot from him growing up. He was still alive
+when I wrote my calendar, and I wanted to show him how I'd make one on a computer.
 
 Pick October 1582 and the calendar goes from Thursday the 4th to Friday the 15th. Both
 versions make the same jump. Those ten dates were skipped in the first Gregorian

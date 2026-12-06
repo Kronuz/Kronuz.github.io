@@ -4,7 +4,7 @@ tagline: A multitasking kernel, proven by five hungry philosophers
 description: A preemptive multitasking kernel for DOS, written from scratch for my Operating Systems course in 2000, with semaphores and mailboxes, demonstrated by the Dining Philosophers rendered in 3D Studio Max.
 tech: [C++, DOS, Borland C++]
 status: completed
-seriesOrder: 6
+seriesOrder: 7
 ---
 
 Mope (also called Mtask) is the kernel I wrote for my Operating Systems course in 2000, with

@@ -4,7 +4,7 @@ tagline: A floppy disk imager in the style of HD-COPY
 description: A DOS tool from 2000 that reads floppies sector by sector into image files, formats, verifies, and writes them back to disks of the same or a different geometry.
 tech: [C++, Assembly, DOS]
 status: completed
-seriesOrder: 7
+seriesOrder: 8
 ---
 
 Written in 2000 for my Computer Architecture course with Borland C/C++ 3.1 and Turbo

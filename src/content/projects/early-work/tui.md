@@ -5,7 +5,7 @@ tagline: Windows, menus and shadows in DOS text mode
 description: A windowing text user interface for DOS, written in 1998 for my school projects before I knew Borland had already given Turbo Vision away.
 tech: [C++, DOS, Borland C++]
 status: completed
-seriesOrder: 3
+seriesOrder: 4
 ---
 
 In 1998 I wanted my school projects to look like Borland's own DOS tools, so I wrote the

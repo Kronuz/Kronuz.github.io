@@ -5,7 +5,7 @@ description: A Winamp 2 plugin, from 2001 to 2006, that searched lyrics sites fo
 tech: [C++, Winamp, Windows]
 logo: /img/projects/early-work/bestlyrics-logo.png
 status: completed
-seriesOrder: 8
+seriesOrder: 9
 ---
 
 BestLyrics showed the lyrics of whatever Winamp was playing in Winamp's built-in browser

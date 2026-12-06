@@ -4,7 +4,7 @@ tagline: A numerical methods solver in a skinned Windows UI
 description: The numerical analysis course project I refused to make boring, an MFC program with five root-finding methods, symbolic derivatives, matrices and regressions behind a custom bitmap-skinned interface.
 tech: [C++, MFC, Windows]
 status: completed
-seriesOrder: 4
+seriesOrder: 5
 ---
 
 My Numerical Analysis professor asked us to implement the methods from the course. That
