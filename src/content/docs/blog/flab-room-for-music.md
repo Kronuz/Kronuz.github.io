@@ -24,18 +24,23 @@ of them were pixels I already had the art to draw again.
 
 ## The room I kept twice
 
-In 1998 the game kept a second copy of the whole room in memory. When the hero took a step, it
-used that copy to paint back the floor he had been standing on. When a menu closed, it used it to
-put the room back. A picture of 640 by 480 pixels, one byte each, is 307,200 bytes, almost half
-of the 640K a DOS game gets. That copy is where most of my memory went.
+In 1998 the game kept a second copy of the whole room in memory: the floor, walls, trees and
+items, everything on the screen except the characters. A picture of 640 by 480 pixels, one byte
+each, is 307,200 bytes, almost half of the 640K a DOS game gets. That copy is where most of my
+memory went.
 
-I knew I was keeping the room twice. Drawing a room took long enough that every one opened with
-*"Espere por favor... Dibujando cuarto..."* ("Please wait... drawing room..."). The copy is what
-let a character walk without blinking: the game drew sprites straight on the screen, and on each
-step it put back, from the copy, only the floor pixels the sprite no longer covered. Redrawing
-that floor from the tiles would have gone through the same slow drawing code, so the copy stayed.
+The copy did two jobs. The game drew characters straight on the screen, and on each step it put
+back, from the copy, only the floor pixels the character no longer covered, so nothing blinked.
+When a menu closed, it copied the whole room back to the screen. Reading pixels back from the copy
+was much faster than drawing them again, because drawing was slow in that code: slow enough that
+every room opened with *"Espere por favor... Dibujando cuarto..."* ("Please wait... drawing
+room...").
 
-Now it keeps no copy. When a sprite moves off a piece of floor, the game looks up which tile
+Still, the copy held nothing the game couldn't make again. The map says which tile sits in each
+of the room's 19 by 15 squares, and the art for every tile was already loaded. With a fast way to
+draw one tile, the game can redraw any part of the room instead of keeping it.
+
+Now it keeps no copy. When a character moves off a piece of floor, the game looks up which tile
 was there and redraws just those pixels. It keeps eight tiles ready, 8 kilobytes in all, and
 builds any other tile again from its layers. The sidebar keeps a thin strip of its own, and the
 title and menu pictures go from disk straight to the screen, one line at a time, without a stop
