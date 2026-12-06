@@ -5,7 +5,6 @@ description: "I returned to Fantástico Laberinto, my first DOS game, to recover
 excerpt: "The room buffer in my first game weighed 300 kilobytes. I took it out, found room for music, and started playing the game again. That's when I noticed how many little things I still wanted to change."
 date: 2026-12-06
 authors: kronuz
-draft: true
 series: "Opening Boxes"
 seriesOrder: 4.5
 project: early-work
