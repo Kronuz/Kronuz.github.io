@@ -24,16 +24,24 @@ of them were pixels I already had the art to draw again.
 
 ## The room I kept twice
 
-A screen at 640 by 480 in 256 colors takes 307,200 bytes. I kept that much conventional
-memory for a copy of the background. When an actor moved, I copied back the pixels it left
-behind. When a menu closed, I copied back the whole room. The map already knew which tiles
-made up that same picture.
+In 1998 the game kept a second copy of the whole room in memory. When the hero took a step, it
+used that copy to paint back the floor he had been standing on. When a menu closed, it used it to
+put the room back. A picture of 640 by 480 pixels, one byte each, is 307,200 bytes, almost half
+of the 640K a DOS game gets. That copy is where most of my memory went.
 
-The room now keeps a cache of eight 32-by-32 tiles. When a sprite exposes part of the floor,
-the renderer looks up the tile and restores those pixels. On a cache miss it builds the tile
-from its layers. The sidebar keeps its own strip, and title and menu art go from disk to
-video memory one scanline at a time. The renderer also picks each tile's art and reflection
-once per tile. My old `PutSprite` was asking what kind of tile it was on every pixel.
+What I didn't see then is that I was keeping the room twice. The map already says which tile
+sits in each of the room's 19 by 15 squares, and the art for every tile was already loaded.
+Anything in that copy, the game could simply draw again.
+
+So now it keeps no copy. When a sprite moves off a piece of floor, the game looks up which tile
+was there and redraws just those pixels. It keeps eight tiles ready, 8 kilobytes in all, and
+builds any other tile again from its layers. The sidebar keeps a thin strip of its own, and the
+title and menu pictures go from disk straight to the screen, one line at a time, without a stop
+in memory.
+
+Drawing got faster too. My old `PutSprite` asked, for every single pixel, what kind of tile it
+was on and whether to flip or darken it. The new code asks once per tile, which is once for
+every 1,024 pixels.
 
 `MENU.RAW` starts with a screenful of pixel indices, followed by 256 colors. Each pixel is
 one byte. Index 12, for example, looks up the red, green, and blue values at entry 12.
@@ -60,16 +68,17 @@ the same speed so neither got a faster computer, and with only the 640K of memor
 1998 could count on. The old version is the 1998 code with just the fixes it needed to build and
 to stop writing past the end of video memory.
 
-The table compares the two on the two things the change was for: how much memory is left once
-the graphics are loaded, and how long it takes to draw and show all 25 rooms, one after another.
+The table compares the two on the two things the change was for: how much memory the game still
+has free once the graphics are loaded, and how long it takes to draw and show all 25 rooms, one
+after another.
 
-| What I measured | Before: a full copy of the room | After: a cache of eight tiles |
+| What I measured | Before: a copy of the whole room | After: eight tiles and no copy |
 | --- | ---: | ---: |
-| Memory left free after loading the graphics | 85,072 bytes | 418,144 bytes |
-| Time to draw and show all 25 rooms, in clock ticks | 5,052 | 814 |
+| Memory still free after loading the graphics (more is better) | 85,072 bytes | 418,144 bytes |
+| Time to draw and show all 25 rooms, in clock ticks (less is better) | 5,052 | 814 |
 
-The game now has almost five times as much memory free, and drawing the rooms takes about a
-sixth of the time it used to.
+The new version needs 333,072 fewer bytes, which leaves almost five times as much memory free,
+and it draws the rooms in about a sixth of the time.
 
 DOS sees video memory through one 64 KiB window. A row can cross a bank boundary because
 640 bytes does not divide evenly into 64 KiB. Counting from zero, row 102 starts just
