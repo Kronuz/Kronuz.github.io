@@ -53,16 +53,23 @@ palette -> lookup
 ```
 
 I went back to Turbo C++ 3.0 in [DOSBox Staging](https://www.dosbox-staging.org/). The build
-still uses byte-packed records, unsigned plain `char`, and a 21-byte actor record, so the
-old maps and saves load. In a matched run at 30,000 emulated cycles with extended memory
-disabled, I measured free conventional memory after loading the graphics and timed one
-draw and VGA copy of each of the 25 rooms. The baseline already includes the fixes needed
-to build it and keep the VGA accesses in bounds.
+keeps the 1998 data layout, so the old maps and saves still load.
 
-| Measurement | With the room buffer | With the tile cache |
+Then I timed the old way against the new one. I ran both versions in the same emulator, set to
+the same speed so neither got a faster computer, and with only the 640K of memory a DOS game of
+1998 could count on. The old version is the 1998 code with just the fixes it needed to build and
+to stop writing past the end of video memory.
+
+The table compares the two on the two things the change was for: how much memory is left once
+the graphics are loaded, and how long it takes to draw and show all 25 rooms, one after another.
+
+| What I measured | Before: a full copy of the room | After: a cache of eight tiles |
 | --- | ---: | ---: |
-| Free conventional memory after graphics load | 85,072 bytes | 418,144 bytes |
-| Timer ticks to draw and display all 25 rooms | 5,052 | 814 |
+| Memory left free after loading the graphics | 85,072 bytes | 418,144 bytes |
+| Time to draw and show all 25 rooms, in clock ticks | 5,052 | 814 |
+
+The game now has almost five times as much memory free, and drawing the rooms takes about a
+sixth of the time it used to.
 
 DOS sees video memory through one 64 KiB window. A row can cross a bank boundary because
 640 bytes does not divide evenly into 64 KiB. Counting from zero, row 102 starts just
