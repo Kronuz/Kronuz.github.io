@@ -36,6 +36,23 @@ from its layers. The sidebar keeps its own strip, and title and menu art go from
 video memory one scanline at a time. The renderer also picks each tile's art and reflection
 once per tile. My old `PutSprite` was asking what kind of tile it was on every pixel.
 
+`MENU.RAW` starts with a screenful of pixel indices, followed by 256 colors. Each pixel is
+one byte. Index 12, for example, looks up the red, green, and blue values at entry 12.
+An F12 dump keeps the screen's indices. To turn it into a PNG I use the game's palette.
+
+```d2 alt="The menu RAW file stores 307,200 pixel indices followed by 256 RGB entries. A pixel with index 12 uses palette entry 12."
+vars: { d2-config: { layout-engine: elk } }
+direction: down
+file: "MENU.RAW" { style.bold: true }
+pixels: "First 307,200 bytes\n640 by 480 pixel indices"
+palette: "Last 768 bytes\n256 RGB triplets"
+lookup: "Pixel index 12 uses palette entry 12\nVGA red 63, green 63, blue 50"
+file -> pixels
+file -> palette
+pixels -> lookup
+palette -> lookup
+```
+
 I went back to Turbo C++ 3.0 in [DOSBox Staging](https://www.dosbox-staging.org/). The build
 still uses byte-packed records, unsigned plain `char`, and a 21-byte actor record, so the
 old maps and saves load. In a matched run at 30,000 emulated cycles with extended memory
@@ -48,11 +65,30 @@ to build it and keep the VGA accesses in bounds.
 | Free conventional memory after graphics load | 85,072 bytes | 418,144 bytes |
 | Timer ticks to draw and display all 25 rooms | 5,052 | 814 |
 
-The bank table now has space for all 1,920 bytes it writes. The screen copy stops after the
-45,056 bytes in the last VGA bank. The pixel routines clip coordinates before using them
-to index the bank table. F12 sets a flag in the keyboard interrupt, and the main loop writes
-the screenshot. It took coming back to the game to make that interrupt as short as it
-should have been the first time.
+DOS sees video memory through one 64 KiB window. A row can cross a bank boundary because
+640 bytes does not divide evenly into 64 KiB. Counting from zero, row 102 starts just
+256 bytes before the first boundary. Copy the first piece, switch banks, and carry on
+through the same window.
+
+```d2 alt="The first 256 pixels of row 102 go in bank zero and the remaining 384 go in bank one, through the same VGA window."
+vars: { d2-config: { layout-engine: elk } }
+direction: down
+row: "Row 102 starts at video byte 65,280" { style.bold: true }
+part_a: "First copy to bank 0\nPixels 0 to 255"
+part_b: "Switch to bank 1\nPixels 256 to 639"
+aperture: "Same 64 KiB window\nA000:0000"
+row -> part_a
+row -> part_b
+part_a -> aperture
+part_b -> aperture
+```
+
+The row table supplies the starting bank and offset. If adding a column wraps the 16-bit
+offset, the pixel belongs to the next bank. The table now has space for all 1,920 bytes it
+writes, and the screen copy stops after the 45,056 bytes in the last VGA bank. The pixel
+routines clip coordinates before looking up the row. F12 sets a flag in the keyboard
+interrupt, and the main loop writes the screenshot. It took coming back to the game to
+make that interrupt as short as it should have been the first time.
 
 ## Three voices
 
@@ -60,6 +96,26 @@ Two voices on the AdLib chip play a melody and a bass line. A third plays the li
 for a hit, a door, a pickup, or a gem. The score is a table of notes, stepped by the game's
 timer. The chip makes the sound. The whole thing runs without loading a sample. Press M
 and it goes quiet again.
+
+The melody advances every 18 ticks, the bass changes every fourth melody step, and an
+active sound effect advances every five ticks. All three use the same note routine to
+write pitch, octave, and key state to the chip.
+
+```d2 alt="The game timer steps melody, bass, and active sound effects at different rates, and each voice sends note commands to the AdLib chip."
+vars: { d2-config: { layout-engine: elk } }
+direction: down
+clock: "Game timer\nAbout 60 ticks per second" { style.bold: true }
+melody: "Melody\n18 ticks"
+bass: "Bass\n72 ticks"
+effects: "Active effect\n5 ticks"
+chip: "AdLib chip\nPitch, octave, and key state"
+clock -> melody
+clock -> bass
+clock -> effects
+melody -> chip
+bass -> chip
+effects -> chip
+```
 
 <audio controls preload="none" src="/img/blog/flab-room-for-music/adlib.mp3"></audio>
 
