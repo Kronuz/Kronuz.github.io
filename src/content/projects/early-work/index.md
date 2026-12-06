@@ -16,8 +16,8 @@ and a promise in Spanish that I would translate the site "en un futuro" (some da
 projects, recovered from an old backup with the files the site served, so you can read the
 code, run the programs, and see what a student in Morelia was building between 1996 and 2006.
 
-Most are DOS programs, and all of them run today in [DOSBox](https://www.dosbox.com). Each
-page links the original archives exactly as the old site offered them.
+Most are DOS programs, and all of them run today in [DOSBox](https://www.dosbox.com). The
+project pages link to the recovered programs and the original downloads where available.
 
 A few projects from that site have no page here yet: Basdis, a distributed SQL database
 with fragmentation and two- and three-phase commit (2000); a parallel-port sound card with
