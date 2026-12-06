@@ -29,19 +29,21 @@ used that copy to paint back the floor he had been standing on. When a menu clos
 put the room back. A picture of 640 by 480 pixels, one byte each, is 307,200 bytes, almost half
 of the 640K a DOS game gets. That copy is where most of my memory went.
 
-What I didn't see then is that I was keeping the room twice. The map already says which tile
-sits in each of the room's 19 by 15 squares, and the art for every tile was already loaded.
-Anything in that copy, the game could simply draw again.
+I knew I was keeping the room twice. Drawing a room took long enough that every one opened with
+*"Espere por favor... Dibujando cuarto..."* ("Please wait... drawing room..."). The copy is what
+let a character walk without blinking: the game drew sprites straight on the screen, and on each
+step it put back, from the copy, only the floor pixels the sprite no longer covered. Redrawing
+that floor from the tiles would have gone through the same slow drawing code, so the copy stayed.
 
-So now it keeps no copy. When a sprite moves off a piece of floor, the game looks up which tile
+Now it keeps no copy. When a sprite moves off a piece of floor, the game looks up which tile
 was there and redraws just those pixels. It keeps eight tiles ready, 8 kilobytes in all, and
 builds any other tile again from its layers. The sidebar keeps a thin strip of its own, and the
 title and menu pictures go from disk straight to the screen, one line at a time, without a stop
 in memory.
 
-Drawing got faster too. My old `PutSprite` asked, for every single pixel, what kind of tile it
-was on and whether to flip or darken it. The new code asks once per tile, which is once for
-every 1,024 pixels.
+That only works because drawing got faster. My old `PutSprite` asked, for every single pixel,
+what kind of tile it was on and whether to flip or darken it. The new code asks once per tile,
+which is once for every 1,024 pixels, and a room now appears without the "Please wait" message.
 
 `MENU.RAW` starts with a screenful of pixel indices, followed by 256 colors. Each pixel is
 one byte. Index 12, for example, looks up the red, green, and blue values at entry 12.
