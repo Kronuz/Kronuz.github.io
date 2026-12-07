@@ -172,3 +172,6 @@ kid who wrote it would have liked that trick.
 The game, its source, the manual (in Spanish) and the fix are on GitHub, at
 [Kronuz/Flab](https://github.com/Kronuz/Flab), and on [its project
 page](/projects/early-work/flab/).
+
+*The sequel, [Room for Music](/blog/flab-room-for-music/), goes back in: the 300K back buffer
+comes out, and the game plays music inside the same 640K, no extender needed.*
