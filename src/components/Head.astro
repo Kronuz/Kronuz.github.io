@@ -1,0 +1,25 @@
+---
+// Starlight's <head> plus the anonymous page-view beacon from Kronuz Discussions; its
+// STATS.md covers what is counted. Blog posts report their series and part number.
+import Default from '@astrojs/starlight/components/Head.astro';
+import PageViews from '@kronuz/discussions/astro/page-views';
+import { resolveSeries } from '@kronuz/starlight-core/lib/series.mjs';
+import { DISCUSSIONS_ACCESS_KEY, DISCUSSIONS_BACKEND } from '../consts';
+
+const { entry, id } = Astro.locals.starlightRoute;
+const backend = import.meta.env.PUBLIC_DISCUSSIONS_BACKEND || DISCUSSIONS_BACKEND;
+const accessKey = import.meta.env.PUBLIC_DISCUSSIONS_ACCESS_KEY || DISCUSSIONS_ACCESS_KEY;
+const series = entry?.data?.date ? await resolveSeries(entry.id.replace(/\.mdx?$/, '')) : { inSeries: false };
+---
+
+<Default />
+{id !== '404' && (
+	<PageViews
+		backend={backend}
+		accessKey={accessKey}
+		title={entry?.data?.title}
+		tags={entry?.data?.tags ?? []}
+		series={series.inSeries ? series.name : undefined}
+		part={series.inSeries ? series.index + 1 : undefined}
+	/>
+)}

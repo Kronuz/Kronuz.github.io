@@ -187,6 +187,8 @@ export default defineConfig({
 				baseUrl: 'https://github.com/Kronuz/Kronuz.github.io/edit/master/',
 			},
 			components: {
+				// Starlight's head plus the anonymous page-view beacon.
+				Head: './src/components/Head.astro',
 				PageTitle: './src/components/PageTitle.astro',
 				// The edit affordance lives next to the title; suppress Starlight's footer one.
 				EditLink: '@kronuz/starlight-core/components/BlogEditLink.astro',

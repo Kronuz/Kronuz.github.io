@@ -5,6 +5,7 @@ import { resolveSeries } from '@kronuz/starlight-core/lib/series.mjs';
 import { readerPreferences } from '@kronuz/starlight-core/lib/readerPreferences.mjs';
 
 export const onRequest = defineRouteMiddleware(async (context, next) => {
+	(context.locals as typeof context.locals & { kzFooter?: unknown }).kzFooter = { statsNotice: true };
 	addReaderPreferences(context);
 	await fitTitleAndToc(context);
 	// starlight-blog's middleware resolves each post's authors and runs after this one.
