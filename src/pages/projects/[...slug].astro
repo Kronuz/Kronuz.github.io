@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+import Pager from '@kronuz/starlight-core/components/Pager.astro';
 import { listProjectPosts, resolveProject, resolveRelatedPosts } from '../../lib/projects.mjs';
 
 export async function getStaticPaths() {
@@ -111,26 +112,14 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 	{
 		!proj?.isLanding && (seriesPrev || seriesNext) && (
 			<div class="post-pagers post-pagers-series">
-				<nav class="pagination series-pager" aria-label="Series navigation" data-pagefind-ignore>
-					<CardGrid>
-						{seriesPrev && (
-							<LinkCard
-								href={`/projects/${seriesPrev.slug}/`}
-								rel="prev"
-								class={seriesPrev.pending ? 'is-pending' : undefined}
-								title={seriesPrev.title}
-							/>
-						)}
-						{seriesNext && (
-							<LinkCard
-								href={`/projects/${seriesNext.slug}/`}
-								rel="next"
-								class={seriesNext.pending ? 'is-pending' : undefined}
-								title={seriesNext.title}
-							/>
-						)}
-					</CardGrid>
-				</nav>
+				<Pager
+					prev={seriesPrev && { href: `/projects/${seriesPrev.slug}/`, title: seriesPrev.title, pending: seriesPrev.pending }}
+					next={seriesNext && { href: `/projects/${seriesNext.slug}/`, title: seriesNext.title, pending: seriesNext.pending }}
+					prevLabel="Previous in series"
+					nextLabel="Next in series"
+					label="Series navigation"
+					class="series-pager"
+				/>
 			</div>
 		)
 	}
