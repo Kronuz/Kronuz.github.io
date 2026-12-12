@@ -107,7 +107,7 @@ export default defineConfig({
 					authors: {
 						kronuz: {
 							name: 'Germán Méndez Bravo',
-							title: 'Software Engineer · Python & Systems Infra',
+							title: 'Software Overengineer · Systems Infra',
 							url: `${SITE}/about/`,
 							picture: 'https://github.com/Kronuz.png',
 						},
