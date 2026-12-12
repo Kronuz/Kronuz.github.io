@@ -208,7 +208,7 @@ The shared engine owns the chrome controls and footer; the durable rules:
 - **One authoritative menu** in starlight-core's `lib/blogSidebar.mjs` (About · Projects · Blog),
   re-set on every page by its `BlogSidebar.astro`. Menu entries take a leading icon via `data-icon="<name>"`, masked in
   `styles/blog.css` from Starlight's own icon set.
-- **Top nav is icon-only** (shared `BlogThemeSelect.astro`): About · Blog · RSS, labels kept as
+- **Top nav is icon-only** (shared `BlogThemeSelect.astro`): the menu (About · Projects · Blog) plus RSS, labels kept as
   `aria-label`/`title`, then the text-size toggle and the theme selector.
 - **RSS lives in the nav only.** starlight-blog auto-injects an `rss` social icon; a trailing
   Starlight plugin in `astro.config.mjs` filters it out (the feed + `rel="alternate"` head tag stay).
