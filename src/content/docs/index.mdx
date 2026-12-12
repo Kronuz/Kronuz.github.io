@@ -34,26 +34,21 @@ hero:
         class: kz-icon-first
 ---
 
-import { Card } from '@astrojs/starlight/components';
+import Feature from '@kronuz/starlight-core/components/Feature.astro';
+import Features from '@kronuz/starlight-core/components/Features.astro';
 import ReplHero from '../../components/ReplHero.astro';
 
-<div class="hero-cards">
-	<Card title="⚙️ C & C++">
+<Features>
+	<Feature title="⚙️ C & C++" href="/projects/familiars/" link="The Familiars">
 		Where I actually live: cache-aware, branch-free, filed until it's *elegant*.
-
-		[The Familiars →](/projects/familiars/)
-	</Card>
-	<Card title="🐍 Python">
+	</Feature>
+	<Feature title="🐍 Python" href="/projects/lazy-imports/" link="Lazy Imports">
 		Around Python by chance, long enough to *make imports lazy* (PEP 810).
-
-		[Lazy Imports →](/projects/lazy-imports/)
-	</Card>
-	<Card title="🔬 Rabbit Holes">
+	</Feature>
+	<Feature title="🔬 Rabbit Holes" href="/blog/the-boy-who-kept-opening-the-box/" link="All posts">
 		Following *interesting questions* until they stop being mysterious.
-
-		[All posts →](/blog/the-boy-who-kept-opening-the-box/)
-	</Card>
-</div>
+	</Feature>
+</Features>
 
 {/* Hero REPL: kronuz.whoami() types out a rotating answer (see ReplHero). */}
 <ReplHero />
