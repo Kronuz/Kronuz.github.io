@@ -11,7 +11,10 @@ push to the default branch and GitHub Actions builds and publishes to Pages
 (`.github/workflows/deploy.yml`).
 
 - Working branch: `gmendezb/astro-rebuild` (unpushed; publishing is Phase-5 gated).
-- Posts live in `src/content/docs/blog/<slug>.md`. Schema: `src/content.config.ts`.
+- Posts live in `src/content/docs/blog/<slug>.md`. Schema: starlight-core's `lib/content.mjs`.
+- The blog engine (components, pages, menu, Markdown setup, route middleware) lives in
+  [starlight-core](https://github.com/Kronuz/starlight-core), registered by `kronuzBlog()` in
+  `astro.config.mjs`; the component and library names below are that package's.
 
 ## Frontmatter conventions
 
@@ -47,7 +50,7 @@ and prev/next series pagers) is rendered automatically. There is no hub page and
   teased.
 
 The resolver and UI are shared byte-for-byte with the internal blog (`lib/series.mjs`,
-`TableOfContents.astro`, the series bits of `MarkdownContent.astro`); only the series name
+`TableOfContents.astro`, the series bits of `BlogMarkdownContent.astro`); only the series name
 differs (here "Opening Boxes", internal "Build It Yourself"). Preview the reader's view
 with `npm run dev:prod` (drafts hidden, upcoming greyed); `npm run dev` shows every draft.
 
@@ -139,16 +142,16 @@ Readers open posts in Reader view (Safari **aA**, Show Reader; Firefox Reader Vi
 listen: Safari's Listen to Page reads the Reader extraction aloud, VoiceOver reads the page. The
 templates give them the article and nothing else (fix regressions in the templates, not in posts):
 
-- **The article.** On a post, `MarkdownContent.astro` wraps the body in
+- **The article.** On a post, `BlogMarkdownContent.astro` wraps the body in
   `<article class="kz-post" aria-labelledby="_top">`, named by the page `<h1>`. The series chip
   (`details.series-mobile`), both pagers, the comments and the post footer are siblings outside it.
-  Starlight puts the title panel (`PageTitle.astro`: `<h1>`, subtitle) and the content
+  Starlight puts the title panel (`BlogPageTitle.astro`: `<h1>`, subtitle) and the content
   panel in separate siblings, so the title and subtitle sit above the article, and the date
   and byline sit between them and the chip. Reader view starts at the first paragraph and takes the
   title, byline and date from metadata.
 - **Metadata.** Posts carry `og:type` `article`, a schema.org `BlogPosting` in JSON-LD (author,
   `datePublished`), and `<meta name="author">`, `article:author` and `article:published_time`.
-  `starlightRouteData.ts` adds the meta tags after `next()`, once starlight-blog's middleware has
+  starlight-core's route middleware (`lib/routeData.mjs`) adds the meta tags after `next()`, once starlight-blog's middleware has
   resolved the post, so they match the rendered byline. Mozilla Readability, the extractor behind
   Firefox's Reader View, reads byline and date from them when the JSON-LD is absent.
 - **D2 diagrams.** `figureHtml` (shared `lib/renderD2.mjs`) emits both theme images as decorative (`alt=""`),
@@ -202,8 +205,8 @@ Do not add the `Co-authored-by: Copilot` trailer to commits.
 
 The shared engine owns the chrome controls and footer; the durable rules:
 
-- **One authoritative menu** in `src/lib/sidebar.mjs` (About · Projects · Blog), re-set on every
-  page by `Sidebar.astro`. Menu entries take a leading icon via `data-icon="<name>"`, masked in
+- **One authoritative menu** in starlight-core's `lib/blogSidebar.mjs` (About · Projects · Blog),
+  re-set on every page by its `BlogSidebar.astro`. Menu entries take a leading icon via `data-icon="<name>"`, masked in
   `styles/blog.css` from Starlight's own icon set.
 - **Top nav is icon-only** (shared `BlogThemeSelect.astro`): About · Blog · RSS, labels kept as
   `aria-label`/`title`, then the text-size toggle and the theme selector.
@@ -221,7 +224,7 @@ The shared engine owns the chrome controls and footer; the durable rules:
 - **Hero icon-first:** `attrs.class: kz-icon-first` on a hero action renders its icon before the
   text (the Projects and About actions use it).
 - **One filled highlight.** Only the sidebar link whose `href` is this page keeps Starlight's filled
-  highlight (`aria-current="page"`). `Sidebar.astro` turns every other current link (the Blog or
+  highlight (`aria-current="page"`). `BlogSidebar.astro` turns every other current link (the Blog or
   Projects root, a project hub while reading one of its parts, the series a post belongs to) into
   an ancestor (`data-ancestor`), tinted in `styles/blog.css`. A page the menu does not list shows only
   its tinted ancestors.
@@ -229,7 +232,7 @@ The shared engine owns the chrome controls and footer; the durable rules:
   selector on desktop (`ThemeSelect.astro`) and in the header after the search button on a phone
   (the `Search.astro` override), one visible at a time; splash pages hide it. It sets
   `html[data-text-size="large"]`, remembered in `localStorage` (`kz-text-size`) and re-applied from
-  `<head>` before paint by `starlightRouteData.ts`. `styles/blog.css` ("Reading text size") scales every
+  `<head>` before paint by starlight-core's `lib/routeData.mjs`. `styles/blog.css` ("Reading text size") scales every
   Starlight type token inside `<main>` by 1.125 and opens `--sl-content-width` by 1.25 (900px,
   about 97 characters a line) at the root, where the TOC column and the header read it; the TOC
   keeps its 300px minimum, so the panel grows less below about 1500px wide. The header and
@@ -238,9 +241,9 @@ The shared engine owns the chrome controls and footer; the durable rules:
 - **Edit links are for the author.** `EditLink.astro` renders "Edit source" (and, for a post under
   `npm run dev`, a local-editor icon) in the footer's meta row. They always show under `npm run dev`;
   in production only in a browser that opted in by visiting any page with `?editor=on`
-  (`?editor=off` opts out), a `localStorage` flag that `starlightRouteData.ts` turns into
+  (`?editor=off` opts out), a `localStorage` flag that starlight-core's `lib/routeData.mjs` turns into
   `html[data-editor]` before paint. Project pages only ever get the dev-only link.
-- **Image zoom.** `ImageZoom.astro`, mounted by `MarkdownContent.astro`, opens a content image or
+- **Image zoom.** `ImageZoom.astro`, mounted by `BlogMarkdownContent.astro`, opens a content image or
   D2 diagram in a modal fitted to the window, on a desktop pointer only (hover and a fine pointer;
   touch screens keep pinch-to-zoom). An image is zoomable, and gets the zoom-in cursor, only when
   the modal shows it at least 1.15x larger; linked images, snippets and code are left alone.
@@ -255,7 +258,7 @@ resampled:
   uses its copy at `public/img/logo.svg`.
 - `favicon.svg` serves tabs at any DPR; `favicon.ico` (16 to 256 px frames) is the fallback.
 - `apple-touch-icon.png` (180 px), `-167` and `-152` serve iOS; `icon-192.png` and `icon-512.png`
-  serve Android through `src/pages/manifest.webmanifest.ts`.
+  serve Android through the web manifest starlight-core serves (`routes/manifest.js`).
 - Touch and manifest icons are opaque tiles, because iOS (home screen, Listen to Page, share
   sheets) and Android flatten a transparent icon onto white.
 - Two variants sit side by side in `brand/variants/<name>/`, each with its icons and a recolored
@@ -271,7 +274,7 @@ resampled:
 A project is a page, `src/content/projects/<id>.md` (`/projects/<id>/`), or a directory,
 `src/content/projects/<id>/`, whose `index.md` is the hub and every other `.md` a part
 (`/projects/<id>/<part>/`, ordered by `seriesOrder`, with an optional short `label` for the
-project's own stepper). `src/lib/projects.mjs` groups entries by the first segment of the id. A
+project's own stepper). starlight-core's `lib/projects.mjs` groups entries by the first segment of the id. A
 page's `title` names its subject on its own. A post joins a project with `project: <id>`: it
 shows a "Project:" link above its title, and the hub lists the project's posts.
 
