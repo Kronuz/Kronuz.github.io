@@ -290,8 +290,8 @@ and Detent docs pin the public `Kronuz/starlight-core` package. It owns the
 reading controls, code copy, image zoom, themes, Markdown plugins, snippet
 renderer, series resolver, unified footer, and the blog and docs style presets.
 The footer is the same centered stack on all four sites: social links,
-"© YYYY Germán Méndez Bravo (Kronuz)." linking to kronuz.com, the page-view
-notice, and "Proudly hosted by GitHub". Change that package once, build
+"© YYYY Germán Méndez Bravo (Kronuz)." linking to kronuz.com, "Proudly hosted
+by GitHub", and the dimmed page-view notice. Change that package once, build
 all four consumers, then update their pinned revision.
 
 The site repositories own content, navigation, logos, project data, footer identity,
