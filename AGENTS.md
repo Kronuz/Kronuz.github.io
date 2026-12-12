@@ -205,11 +205,16 @@ Do not add the `Co-authored-by: Copilot` trailer to commits.
 
 The shared engine owns the chrome controls and footer; the durable rules:
 
-- **One authoritative menu** in starlight-core's `lib/blogSidebar.mjs` (About · Projects · Blog),
+- **One authoritative menu** in starlight-core's `lib/blogSidebar.mjs` (Blog · Projects · About),
   re-set on every page by its `BlogSidebar.astro`. Menu entries take a leading icon via `data-icon="<name>"`, masked in
   `styles/blog.css` from Starlight's own icon set.
-- **Top nav is icon-only** (shared `BlogThemeSelect.astro`): the menu (About · Projects · Blog) plus RSS, labels kept as
-  `aria-label`/`title`, then the text-size toggle and the theme selector.
+- **Top nav is icon-only** (shared `BlogThemeSelect.astro`): the menu (Blog · Projects · About) plus RSS, labels kept as
+  `aria-label`/`title`, then the text-size toggle and the theme toggle.
+- **Theme toggle.** One icon button (`ThemeToggle.astro`) cycles System, Light and Dark,
+  showing a laptop, sun or moon; from System it first switches to the opposite of the
+  system's scheme. It stores Starlight's `starlight-theme`, so the theme applies before paint.
+  Like the "Aa" toggle it sits at the header's end on desktop and beside search on a phone,
+  so it is one tap away on the splash home page too.
 - **RSS lives in the nav only.** starlight-blog auto-injects an `rss` social icon; a trailing
   Starlight plugin in `astro.config.mjs` filters it out (the feed + `rel="alternate"` head tag stay).
 - **Snippets match Expressive Code's terminal frame** (theme-adaptive bar, faint dots, drop shadow,
